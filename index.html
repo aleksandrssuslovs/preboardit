@@ -337,10 +337,9 @@ footer a:hover{color:#fff}
       </form>
       <div class="row2">
         <span>Free · PDF audit + PCI pre-scan by e-mail, usually within a few hours</span>
-        <a href="https://t.me/merchantaudit_bot" target="_blank" rel="noopener">Run it now in Telegram →</a>
       </div>
       <div class="err" id="err"></div>
-      <div class="ok-msg" id="hok" style="margin-top:12px">Thank you — your audit is queued. The PDF report and the PCI pre-scan will arrive at your e-mail. Want it right now? <a href="https://t.me/merchantaudit_bot" target="_blank" rel="noopener">Open the Telegram bot</a> and send the link.</div>
+      <div class="ok-msg" id="hok" style="margin-top:12px">Thank you — your request is in. The PDF audit and the PCI pre-scan will arrive at your e-mail, usually within a few hours.</div>
     </div>
   </div>
 
@@ -394,10 +393,10 @@ footer a:hover{color:#fff}
     </div>
       <div class="gal-cta"><a class="btn" href="sample-report.pdf" target="_blank">Sample audit (PDF)</a><a class="btn dark" href="sample-prescan.pdf" target="_blank">Sample pre-scan</a></div></div>
     <div class="viewer" id="viewer">
-      <a class="page on" href="sample-report.pdf" target="_blank"><img src="img/p-cover.jpg" alt="Merchant Compliance Audit — cover page with risk status" loading="lazy"></a>
-      <a class="page next" href="sample-report.pdf#page=2" target="_blank"><img src="img/p-scheme.jpg" alt="Card scheme compliance table" loading="lazy"></a>
-      <a class="page" href="sample-report.pdf#page=8" target="_blank"><img src="img/p-payments.jpg" alt="Checkout and test payments results" loading="lazy"></a>
-      <a class="page prev" href="sample-prescan.pdf" target="_blank"><img src="img/p-prescan.jpg" alt="PCI External Vulnerability Pre-Scan summary" loading="lazy"></a>
+      <a class="page on" href="sample-report.pdf" target="_blank"><img src="https://preboardit.com/img/p-cover.jpg" alt="Merchant Compliance Audit — cover page with risk status" loading="lazy"></a>
+      <a class="page next" href="sample-report.pdf#page=2" target="_blank"><img src="https://preboardit.com/img/p-scheme.jpg" alt="Card scheme compliance table" loading="lazy"></a>
+      <a class="page" href="sample-report.pdf#page=8" target="_blank"><img src="https://preboardit.com/img/p-payments.jpg" alt="Checkout and test payments results" loading="lazy"></a>
+      <a class="page prev" href="sample-prescan.pdf" target="_blank"><img src="https://preboardit.com/img/p-prescan.jpg" alt="PCI External Vulnerability Pre-Scan summary" loading="lazy"></a>
     </div>
   </div>
 </div></section>
@@ -435,7 +434,7 @@ footer a:hover{color:#fff}
   <h2 class="rv">No integration needed to start</h2>
   <p class="sub rv">Send a link. Get the PDFs.</p>
   <div class="steps">
-    <div class="step rv"><h3>Paste a merchant link</h3><p>Here on the site or in our Telegram bot. Enterprise clients can use the API.</p></div>
+    <div class="step rv"><h3>Paste a merchant link</h3><p>Through the form on this site or by e-mail. Enterprise clients can use the API.</p></div>
     <div class="step rv"><h3>The agent checks it like an underwriter</h3><p>A real browser reads the legal pages, checks the company, screens products, goes through checkout and scans the web ports.</p></div>
     <div class="step rv"><h3>Board with confidence</h3><p>Share the PDF with the merchant, fix what's wrong and keep the report in the onboarding file.</p></div>
   </div>
@@ -476,7 +475,7 @@ footer a:hover{color:#fff}
 <section class="alt" id="about"><div class="wrap">
   <div class="kicker">Who builds it</div>
   <div class="founder rv">
-    <img class="avatar" src="img/aleksandrs.jpg" alt="Aleksandrs Suslovs, founder of Preboardit" width="160" height="160">
+    <img class="avatar" src="https://preboardit.com/img/aleksandrs.jpg" alt="Aleksandrs Suslovs, founder of Preboardit" width="160" height="160">
     <div>
       <h3>Aleksandrs Suslovs</h3>
       <div class="role">Founder · payments onboarding &amp; KYB</div>
@@ -515,12 +514,12 @@ footer a:hover{color:#fff}
   <details><summary>Is the pre-scan an ASV scan?</summary><p>No. An official ASV scan under PCI DSS requirement 11.3.2 can only be performed by a PCI SSC Approved Scanning Vendor. We run a non-intrusive pre-scan of the site's web ports and score each finding the way an ASV does, so the merchant can fix problems before the quarterly scan. We also tell you which ASV report and AOC to request.</p></details>
   <details><summary>Which rules and countries are covered?</summary><p>Visa Core Rules and Mastercard Transaction Processing Rules for merchant websites, subscription and free-trial rules, PSD2 / UK SCA, PCI DSS v4, and consumer law by jurisdiction. Today that means the UK, Cyprus, Estonia and Hungary, with more on request.</p></details>
   <details><summary>What happens to the data?</summary><p>We only analyse information that is publicly visible on the merchant's website. No cardholder data is processed. Reports are private and shared only with the client who ordered them. We delete them on request and sign a DPA and NDA where needed.</p></details>
-  <details><summary>Can we integrate it into our onboarding?</summary><p>Yes. Start with links here or in our Telegram bot. Enterprise clients get an API and white-label reports, and pilot partners help decide what we build next.</p></details>
+  <details><summary>Can we integrate it into our onboarding?</summary><p>Yes. Start by sending links through the form or by e-mail. Enterprise clients get an API and white-label reports, and pilot partners help decide what we build next.</p></details>
 </div></section>
 
 <section style="padding-top:64px"><div class="wrap"><div class="cta rv">
   <div><h2>See what your next merchant's website is hiding</h2><p>Get a free audit and a PCI pre-scan for any merchant.</p></div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#try">Get free audit</a><a class="btn glass" href="https://t.me/merchantaudit_bot" target="_blank" rel="noopener">Open Telegram bot</a></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#try">Get free audit</a><a class="btn glass" href="#pilot">Request a pilot</a></div>
 </div></div></section>
 
 <footer><div class="wrap">
@@ -582,31 +581,39 @@ document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%4)
 })();
 
 /* forms → e-mail (FormSubmit) */
-const FORM_TO="https://formsubmit.co/ajax/info@preboardit.com";
+const FORM_TO="https://formsubmit.co/ajax/9cf4771af976f0ab4de8e80e0cdbfd9a";
 function showErr(id,msg){const e=$(id);e.textContent=msg;e.style.display=msg?"block":"none"}
 async function sendForm(data){
-  const r=await fetch(FORM_TO,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)});
-  if(!r.ok)throw new Error("send failed");
+  const fd=new FormData(); Object.entries(data).forEach(([k,v])=>fd.append(k,v));
+  const ctrl=new AbortController(); const t=setTimeout(()=>ctrl.abort(),20000);
+  let r; try{ r=await fetch(FORM_TO,{method:"POST",headers:{"Accept":"application/json"},body:fd,signal:ctrl.signal}); } finally{ clearTimeout(t) }
+  let d={}; try{ d=await r.json() }catch(x){}
+  if(!r.ok || d.success===false || d.success==="false"){ throw new Error(d.message||"send failed") }
+  return d;
 }
+function busy(btn,on,label){btn.disabled=on;btn.style.opacity=on?.7:1;btn.textContent=on?"Sending…":label}
 $("f").onsubmit=async e=>{
   e.preventDefault(); showErr("err","");
-  const url=$("url").value.trim(), email=$("email").value.trim();
+  const url=$("url").value.trim(), email=$("email").value.trim(), btn=$("go");
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showErr("err","Please enter a valid work e-mail.");return}
   if(!/\.[a-z]{2,}/i.test(url)){showErr("err","Please enter a valid website address, e.g. shop.co.uk");return}
-  $("go").disabled=true;$("go").textContent="Sending…";
+  busy(btn,true,"Get free audit");
   try{
     await sendForm({_subject:"New audit request: "+url,_template:"table",_captcha:"false",type:"Audit request",website:url,email:email});
     $("f").style.display="none";document.querySelector("#try .row2").style.display="none";$("hok").style.display="block";
-  }catch(x){showErr("err","Couldn't send the request. Please e-mail info@preboardit.com or use the Telegram bot.")}
-  finally{$("go").disabled=false;$("go").textContent="Get free audit"}
+  }catch(x){showErr("err",(x.message&&x.message!=="send failed"&&x.name!=="AbortError"?x.message+" ":"")+"If it keeps failing, e-mail us at info@preboardit.com.")}
+  finally{busy(btn,false,"Get free audit")}
 };
 $("lf").onsubmit=async e=>{
   e.preventDefault();showErr("lerr","");
+  const btn=e.target.querySelector("button");
   const data=Object.fromEntries(new FormData(e.target).entries());
+  busy(btn,true,"Request a free pilot");
   try{
     await sendForm(Object.assign({_subject:"Pilot request: "+(data.company||""),_template:"table",_captcha:"false",type:"Pilot request"},data));
     e.target.querySelectorAll("input,select,textarea,button").forEach(x=>x.style.display="none");$("lok").style.display="block";
-  }catch(x){showErr("lerr","Couldn't send. Please e-mail info@preboardit.com.")}
+  }catch(x){showErr("lerr",(x.message&&x.message!=="send failed"&&x.name!=="AbortError"?x.message+" ":"")+"If it keeps failing, e-mail us at info@preboardit.com.")}
+  finally{busy(btn,false,"Request a free pilot")}
 };
 </script>
 </body>
