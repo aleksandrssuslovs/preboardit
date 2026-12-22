@@ -307,6 +307,16 @@ footer a:hover{color:#fff}
  .cta{padding:24px;border-radius:16px}.cta h2{font-size:23px}.cta .btn{flex:1;justify-content:center}
  footer{padding:32px 0}footer .wrap{flex-direction:column;gap:14px}footer .wrap>div:last-child{text-align:left!important}
 }
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.road .card{display:flex;flex-direction:column}
+.stage{display:inline-block;align-self:flex-start;font:700 11px "DM Sans";letter-spacing:1.2px;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:14px}
+.stage.live{background:#dcfce7;color:#15803d}.stage.next{background:#e0e7ff;color:#3730a3}
+.road ul{margin-top:12px}
+.road li{list-style:none;font-size:14px;color:#334155;padding-left:18px;position:relative;margin:6px 0}
+.road li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.road-note{margin-top:20px;color:var(--mut);font-size:15px}
+@media(max-width:900px){.road{grid-template-columns:1fr}}
+@media(max-width:560px){.road{gap:10px}.road .card{display:block;padding:16px}.stage{margin-bottom:8px}.road li{font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -317,6 +327,7 @@ footer a:hover{color:#fff}
     <a class="hide" href="#checks">What we check</a>
     <a class="hide" href="#report">Report</a>
     <a class="hide" href="#pci">PCI pre-scan</a>
+    <a class="hide" href="#roadmap">Roadmap</a>
     <a class="hide" href="#pricing">Pricing</a>
     <a class="btn small" href="#pilot">Request a pilot</a>
   </div>
@@ -453,6 +464,20 @@ footer a:hover{color:#fff}
     <tr><td>PCI / ASV readiness</td><td>Asked for later, if at all</td><td>Pre-scan of every web port, PASS / FAIL</td></tr>
     <tr><td>Report for the file / the merchant</td><td>Notes or e-mails</td><td>Two PDFs with evidence and fixes</td></tr>
   </table>
+</div></section>
+
+<section class="alt" id="roadmap" style="border-top:1px solid var(--line)"><div class="wrap">
+  <div class="kicker">What's next</div>
+  <h2 class="rv">From one audit to an AI risk team for PSPs</h2>
+  <p class="sub rv">Website audits are live today. Next we cover the rest of onboarding and keep watching merchants after they go live.</p>
+  <div class="road">
+    <div class="card rv"><span class="stage live">Live now</span><h3>Website audit and PCI pre-scan</h3><p>Visa and Mastercard rules, consumer law, checkout with test payments, and an ASV-style scan of the web ports, delivered as two PDFs.</p></div>
+    <div class="card rv"><span class="stage next">Next</span><h3>KYB document checks</h3><p>Upload the onboarding pack and get it checked against the registry and the website.</p>
+      <ul><li>Certificate of incorporation and registry extract</li><li>Directors and UBOs, articles of association</li><li>Proof of address and bank statements</li><li>Mismatches with the website and registry flagged</li></ul></div>
+    <div class="card rv"><span class="stage next">Next</span><h3>Ongoing merchant monitoring</h3><p>Boarded merchants are re-checked on a schedule, and you get an alert when something changes.</p>
+      <ul><li>New or prohibited products on the site</li><li>Policies removed or changed</li><li>Checkout, descriptor or domain changes</li><li>New PCI scan failures</li></ul></div>
+  </div>
+  <p class="road-note">Pilot partners decide what we build first. <a href="#pilot" style="color:var(--blue);font-weight:600;text-decoration:none">Join the pilot →</a></p>
 </div></section>
 
 <section id="pricing"><div class="wrap">
