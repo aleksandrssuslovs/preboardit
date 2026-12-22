@@ -481,7 +481,7 @@ footer a:hover{color:#fff}
       <div class="role">Founder · payments onboarding &amp; KYB</div>
       <p>I spent almost two years on the risk side of a UK FCA-regulated e-money institution that offers Visa and Mastercard acquiring to high-risk merchants. My work covered merchant onboarding, KYB documentation and traffic checks, and I worked with the payment gateway and merchant integrations. I reviewed the same websites by hand again and again. Preboardit is the tool I wanted then: it applies the same checklist to every merchant, attaches evidence to each finding and gives the merchant fixes they can act on.</p>
       <div class="tags"><span class="tag">Merchant onboarding</span><span class="tag">KYB</span><span class="tag">High-risk acquiring</span><span class="tag">Payment gateway integrations</span><span class="tag">Traffic checks</span></div>
-      <div class="tags" style="margin-top:14px"><a class="btn small" href="mailto:info@preboardit.com">info@preboardit.com</a><a class="btn small dark" href="https://t.me/pboardit" target="_blank" rel="noopener">Telegram @pboardit</a></div>
+      <div class="tags" style="margin-top:14px"><a class="btn small" href="mailto:info@preboardit.com">info@preboardit.com</a><a class="btn small dark book-call" href="https://calendly.com/preboardit-info/preboardit-intro-call" target="_blank" rel="noopener">Book a call</a><a class="btn small dark" href="https://t.me/pboardit" target="_blank" rel="noopener">Telegram @pboardit</a></div>
     </div>
   </div>
 </div></section>
@@ -491,6 +491,7 @@ footer a:hover{color:#fff}
     <div class="kicker">Free pilot</div>
     <h2 class="rv">Try it on your own merchants</h2>
     <p class="sub rv" style="margin-bottom:18px">Send us 2–3 merchant websites. Within 24 hours you get full audits, including checkout and test payments, and we go through the results together.</p>
+    <p style="margin:0 0 16px"><a class="btn book-call" href="https://calendly.com/preboardit-info/preboardit-intro-call" target="_blank" rel="noopener" style="background:#fff;color:#2563eb!important;border:1px solid #bfdbfe;box-shadow:none">Prefer to talk? Book a 15-min call</a></p>
     <ul class="ticks"><li>No integration, no commitment</li><li>Reports on your real merchants, not a demo</li><li>Your data stays private, and we sign an NDA / DPA on request</li></ul>
   </div>
   <form class="form rv" id="lf">
@@ -519,7 +520,7 @@ footer a:hover{color:#fff}
 
 <section style="padding-top:64px"><div class="wrap"><div class="cta rv">
   <div><h2>See what your next merchant's website is hiding</h2><p>Get a free audit and a PCI pre-scan for any merchant.</p></div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#try">Get free audit</a><a class="btn glass" href="#pilot">Request a pilot</a></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#try">Get free audit</a><a class="btn glass book-call" href="https://calendly.com/preboardit-info/preboardit-intro-call" target="_blank" rel="noopener">Book a 15-min call</a></div>
 </div></div></section>
 
 <footer><div class="wrap">
@@ -581,6 +582,8 @@ document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%4)
 })();
 
 /* forms → e-mail (FormSubmit) */
+const CALL_URL="https://calendly.com/preboardit-info/preboardit-intro-call"; /* сюда вставить ссылку Calendly, например "https://calendly.com/preboardit/15min" */
+if(CALL_URL){document.querySelectorAll(".book-call").forEach(a=>a.href=CALL_URL)}
 const FORM_TO="https://formsubmit.co/ajax/9cf4771af976f0ab4de8e80e0cdbfd9a";
 function showErr(id,msg){const e=$(id);e.textContent=msg;e.style.display=msg?"block":"none"}
 async function sendForm(data){
