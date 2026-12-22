@@ -317,10 +317,20 @@ footer a:hover{color:#fff}
 .road-note{margin-top:20px;color:var(--mut);font-size:15px}
 @media(max-width:900px){.road{grid-template-columns:1fr}}
 @media(max-width:560px){.road{gap:10px}.road .card{display:block;padding:16px}.stage{margin-bottom:8px}.road li{font-size:13.5px}}
+.announce{background:#eef2ff;color:#1e293b;font-size:13.5px;text-align:center;padding:9px 16px;border-bottom:1px solid #e0e7ff}
+.announce b{color:#3730a3}
+.announce a{color:#2563eb;font-weight:600;text-decoration:none;margin-left:6px;white-space:nowrap}
+.roadline{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;align-items:center}
+.roadline .rl{display:inline-flex;align-items:center;gap:7px;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid rgba(147,197,253,.35);color:#e0f2fe;background:rgba(255,255,255,.05);text-decoration:none}
+.roadline .rl i{width:7px;height:7px;border-radius:50%;background:#22c55e;flex:none}
+.roadline .rl.soon i{background:#a5b4fc}
+.roadline .rl small{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:#93c5fd;font-weight:700}
+@media(max-width:560px){.announce{font-size:12.5px;padding:8px 12px}.roadline{margin-top:14px;gap:6px}.roadline .rl{font-size:12px;padding:5px 10px}}
 </style>
 </head>
 <body>
 
+<div class="announce"><b>Coming next:</b> KYB document checks and ongoing merchant monitoring.<a href="#roadmap">See the roadmap →</a></div>
 <nav><div class="wrap">
   <a class="logo" href="#" aria-label="Preboardit">preboard<em>it</em><i></i></a>
   <div class="links">
@@ -338,7 +348,11 @@ footer a:hover{color:#fff}
     <div class="eyebrow"><span class="live"></span>For PSPs, acquirers and ISOs</div>
     <h1>Know what underwriting will find&nbsp;— <span>before the PSP does.</span></h1>
     <p class="lead">Paste a merchant's website. Our agent reads every page, goes through checkout with test cards and scans the web ports — then hands you a PDF against Visa and Mastercard rules, PCI DSS and consumer law, with evidence and a fix for every finding.</p>
-    <div class="chips"><span class="chip">Visa Core Rules</span><span class="chip">Mastercard TPR</span><span class="chip">Subscription &amp; free-trial rules</span><span class="chip">PSD2 / UK SCA</span><span class="chip">PCI DSS v4</span><span class="chip">Consumer law</span></div>
+    <div class="roadline">
+      <a class="rl" href="#checks"><i></i><small>Live</small> Website audit + PCI pre-scan</a>
+      <a class="rl soon" href="#roadmap"><i></i><small>Next</small> KYB document checks</a>
+      <a class="rl soon" href="#roadmap"><i></i><small>Next</small> Ongoing merchant monitoring</a>
+    </div>
 
     <div class="check" id="try">
       <form id="f" autocomplete="on">
