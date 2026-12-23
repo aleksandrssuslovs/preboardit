@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZCB35PLKW"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZZCB35PLKW');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1220">
+<title>3-D Secure & SCA Requirements for Merchants (EU and UK) | Preboardit</title>
+<meta name="description" content="What Strong Customer Authentication and 3-D Secure mean for online merchants in the EU and UK, when they apply, common exemptions and what acquirers check.">
+<link rel="canonical" href="https://preboardit.com/guides/3d-secure-sca-requirements-for-merchants/">
+<meta property="og:type" content="article"><meta property="og:url" content="https://preboardit.com/guides/3d-secure-sca-requirements-for-merchants/"><meta property="og:site_name" content="Preboardit">
+<meta property="og:title" content="3-D Secure and SCA requirements for merchants"><meta property="og:description" content="What Strong Customer Authentication and 3-D Secure mean for online merchants in the EU and UK, when they apply, common exemptions and what acquirers check."><meta property="og:image" content="https://preboardit.com/img/p-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Manrope:wght@800&display=swap" rel="stylesheet">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "3-D Secure and SCA requirements for merchants", "description": "What Strong Customer Authentication and 3-D Secure mean for online merchants in the EU and UK, when they apply, common exemptions and what acquirers check.", "datePublished": "2027-01-04", "dateModified": "2027-01-04", "author": {"@type": "Person", "name": "Aleksandrs Suslovs"}, "publisher": {"@type": "Organization", "name": "Preboardit", "logo": {"@type": "ImageObject", "url": "https://preboardit.com/img/logo.png"}}, "mainEntityOfPage": "https://preboardit.com/guides/3d-secure-sca-requirements-for-merchants/"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is 3-D Secure mandatory in Europe?", "acceptedAnswer": {"@type": "Answer", "text": "Strong Customer Authentication is required for most customer-initiated online card payments where both issuer and acquirer are in the EEA or the UK, and 3-D Secure is how it is done for cards. Some exemptions apply."}}, {"@type": "Question", "name": "Do subscription payments need 3-D Secure every time?", "acceptedAnswer": {"@type": "Answer", "text": "Usually only the first payment is authenticated. Later payments can be flagged as merchant-initiated transactions, although the issuer can still ask for authentication."}}, {"@type": "Question", "name": "Does 3-D Secure reduce chargebacks?", "acceptedAnswer": {"@type": "Answer", "text": "For fraud-related disputes, liability usually shifts to the issuer when the payment was authenticated, which protects the merchant."}}, {"@type": "Question", "name": "Does SCA apply to customers outside Europe?", "acceptedAnswer": {"@type": "Answer", "text": "SCA applies when both the issuer and the acquirer are in the EEA or UK. Payments with cards issued elsewhere are generally out of scope, but 3DS can still be used."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Preboardit", "item": "https://preboardit.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://preboardit.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "3-D Secure and SCA requirements for merchants", "item": "https://preboardit.com/guides/3d-secure-sca-requirements-for-merchants/"}]}]</script>
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:"DM Sans",system-ui,sans-serif;color:#0f172a;background:#fff;line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:#2563eb}.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:50;background:#0B1220;padding-top:env(safe-area-inset-top);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{color:#fff;font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:23px;letter-spacing:-1px;text-decoration:none;display:inline-flex;align-items:flex-end;line-height:1}
+.logo em{font-style:normal;color:#60a5fa}.logo i{width:6px;height:6px;border-radius:1.5px;background:#60a5fa;display:inline-block;margin:0 0 3px 2px}
+.btn{display:inline-block;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:10px 18px;font-size:15px}
+.hero{background:#0B1220;color:#fff;padding:56px 0 48px}.hero .kick{color:#60a5fa;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-1.5px;margin:12px 0 14px;max-width:860px}
+.hero p{color:#cbd5e1;max-width:720px;font-size:18px}.meta{color:#94a3b8;font-size:14px;margin-top:18px}
+article{max-width:760px;margin:0 auto;padding:44px 24px 24px}
+article h2{font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:28px;letter-spacing:-.6px;margin:40px 0 12px;line-height:1.2}
+article h3{font-size:19px;margin:26px 0 8px}article p{margin:0 0 14px}article ul,article ol{margin:0 0 16px 22px}article li{margin:6px 0}
+.tldr{background:#f1f5ff;border-left:4px solid #2563eb;border-radius:10px;padding:16px 20px;margin:0 0 26px}
+.check{list-style:none;margin-left:0}.check li{padding-left:30px;position:relative}.check li:before{content:"";position:absolute;left:0;top:7px;width:18px;height:18px;border-radius:5px;border:2px solid #2563eb}
+table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e2e8f0;vertical-align:top}th{background:#f8fafc;font-weight:700}
+.cta{background:#0B1220;color:#fff;border-radius:18px;padding:28px;margin:40px 0 10px}.cta h2{color:#fff;margin-top:0}.cta p{color:#cbd5e1}
+.note{color:#64748b;font-size:14px;border-top:1px solid #e2e8f0;padding-top:16px;margin-top:30px}
+footer{background:#0B1220;color:#94a3b8;font-size:14px;padding:30px 0;margin-top:40px}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:#cbd5e1}
+@media(max-width:560px){body{font-size:16px}.hero{padding:38px 0 34px}article{padding-top:30px}th,td{padding:8px}}</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="/" aria-label="Preboardit home">preboard<em>it</em><i></i></a><a class="btn" href="/#pilot">Free audit</a></div></nav>
+<header class="hero"><div class="wrap"><div class="kick">Payments guide</div><h1>3-D Secure and SCA requirements for merchants</h1><p>In the EU and the UK most online card payments need Strong Customer Authentication. 3-D Secure is how merchants meet it. Here is what that means in practice.</p><div class="meta">By Aleksandrs Suslovs · Updated 4 January 2027 · <a href="/" style="color:#93c5fd">Preboardit</a></div></div></header>
+<article>
+<div class="tldr"><b>Short answer:</b> under PSD2 in the European Economic Area and the equivalent rules in the UK, most customer-initiated online card payments require <b>Strong Customer Authentication (SCA)</b>: two of knowledge, possession and inherence. For card payments this is done with <b>3-D Secure (3DS)</b>. There are exemptions, such as some low-value and merchant-initiated payments, but the merchant's checkout must be able to run 3DS when the issuer asks for it.</div>
+
+<h2>What is SCA?</h2>
+<p>Strong Customer Authentication means the customer proves who they are with two independent factors: something they know (a password or PIN), something they have (their phone) or something they are (a fingerprint or face). It applies when both the card issuer and the acquirer are in the EEA or the UK, for payments the customer starts themselves.</p>
+
+<h2>What is 3-D Secure?</h2>
+<p>3-D Secure is the card schemes' protocol for authentication (Visa Secure, Mastercard Identity Check). The current version, EMV 3DS 2, shares more data with the issuer so many payments can be approved without a challenge, and sends a challenge in the banking app only when needed.</p>
+
+<h2>Common exemptions and out-of-scope payments</h2>
+<ul>
+<li><b>Low-value payments</b> under a set amount, with limits on how many can be made in a row.</li>
+<li><b>Transaction risk analysis</b>, when the acquirer's and issuer's fraud rates are low enough.</li>
+<li><b>Merchant-initiated transactions</b>, such as later subscription payments, after the first payment was authenticated.</li>
+<li><b>Trusted beneficiaries</b> that the customer has whitelisted with their bank.</li>
+<li><b>Out of scope</b>: payments where the issuer or acquirer is outside the EEA or UK, and mail or telephone orders.</li>
+</ul>
+<p>The issuer always has the final word: it can ask for authentication even when an exemption is requested.</p>
+
+<h2>What acquirers check</h2>
+<ul class="check">
+<li>3DS is enabled in the payment integration</li>
+<li>The checkout handles a challenge correctly, on desktop and mobile</li>
+<li>Subscriptions authenticate the first payment and flag later ones as merchant-initiated</li>
+<li>Declines after a failed challenge are handled with a clear message, not a broken page</li>
+</ul>
+
+<h2>Why it matters for disputes</h2>
+<p>A payment authenticated with 3DS usually shifts liability for fraud-related chargebacks from the merchant to the issuer. That is a strong reason to keep 3DS on even outside the EEA and UK for high-risk products.</p>
+
+<h2>How to test it</h2>
+<p>Use your provider's sandbox test cards for frictionless and challenge flows, approved and declined. <a href="/">Preboardit</a> runs these test payments automatically during an audit and records whether 3DS was triggered.</p>
+<h2>FAQ</h2>
+<h3>Is 3-D Secure mandatory in Europe?</h3><p>Strong Customer Authentication is required for most customer-initiated online card payments where both issuer and acquirer are in the EEA or the UK, and 3-D Secure is how it is done for cards. Some exemptions apply.</p><h3>Do subscription payments need 3-D Secure every time?</h3><p>Usually only the first payment is authenticated. Later payments can be flagged as merchant-initiated transactions, although the issuer can still ask for authentication.</p><h3>Does 3-D Secure reduce chargebacks?</h3><p>For fraud-related disputes, liability usually shifts to the issuer when the payment was authenticated, which protects the merchant.</p><h3>Does SCA apply to customers outside Europe?</h3><p>SCA applies when both the issuer and the acquirer are in the EEA or UK. Payments with cards issued elsewhere are generally out of scope, but 3DS can still be used.</p>
+<h2>Related guides</h2><ul><li><a href="/guides/billing-descriptor-explained/">Billing descriptor explained: why it must match the website</a></li><li><a href="/guides/pci-pre-scan-vs-asv-scan/">PCI pre-scan vs ASV scan: what&#x27;s the difference?</a></li><li><a href="/guides/prepare-website-for-merchant-account/">How to prepare your website for a merchant account</a></li></ul>
+<div class="cta"><h2>Check a merchant's website in 5 minutes</h2><p>Paste a link and Preboardit checks the legal pages, Visa &amp; Mastercard website rules, checkout with test payments and the web ports, then returns a PDF with evidence and a fix for every finding.</p><a class="btn" href="/#pilot">Get a free audit</a> &nbsp; <a href="/sample-report.pdf" style="color:#93c5fd">See a sample report →</a></div>
+<p class="note">This guide is a practical summary based on experience in merchant onboarding. It is not legal advice and does not replace the official Visa Core Rules, Mastercard Rules, PCI DSS or your acquirer's requirements, which change over time. Always confirm with your acquirer.</p>
+</article>
+<footer><div class="wrap"><div><a class="logo" href="/">preboard<em>it</em><i></i></a><br>Merchant website audits for PSPs, acquirers and ISOs · <a href="mailto:info@preboardit.com">info@preboardit.com</a></div><div>© 2026 Preboardit · <a href="/guides/">Guides</a><br>Made by <a href="https://aleksandrssuslovs.life" target="_blank" rel="noopener">AS Life</a></div></div></footer>
+</body>
+</html>
