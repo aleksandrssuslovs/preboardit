@@ -1,14 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZCB35PLKW"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-ZZCB35PLKW');
-</script>
+<script src="/js/consent.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1220">
@@ -358,7 +351,8 @@ footer a:hover{color:#fff}
     <a class="hide" href="#report">Report</a>
     <a class="hide" href="#pci">PCI pre-scan</a>
     <a class="hide" href="#roadmap">Roadmap</a>
-    <a class="hide" href="#pricing">Pricing</a>
+    <a class="hide" href="/pricing/">Pricing</a>
+    <a class="hide" href="/guides/">Guides</a>
     <a class="btn small" href="#pilot">Request a pilot</a>
   </div>
 </div></nav>
@@ -382,6 +376,7 @@ footer a:hover{color:#fff}
       </form>
       <div class="row2">
         <span>Free · PDF audit + PCI pre-scan by e-mail, usually within a few hours</span>
+        <span style="opacity:.75">By submitting you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a> and confirm you may request a review of this website.</span>
       </div>
       <div class="err" id="err"></div>
       <div class="ok-msg" id="hok" style="margin-top:12px">Thank you — your request is in. The PDF audit and the PCI pre-scan will arrive at your e-mail, usually within a few hours.</div>
@@ -545,6 +540,20 @@ footer a:hover{color:#fff}
   </div>
 </div></section>
 
+<section class="alt" id="trust" style="border-top:1px solid var(--line)"><div class="wrap">
+  <div class="kicker">Trust &amp; data</div>
+  <h2 class="rv">How we handle merchant data</h2>
+  <p class="sub rv">Built by someone who sat on the risk side, for teams that answer to card schemes and regulators.</p>
+  <div class="grid3">
+    <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Public data only</h3><p>We review what any visitor can see on the merchant's website. No logins to your systems, no merchant documents needed for the website audit.</p></div>
+    <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><h3>Test cards, never real ones</h3><p>Test payments run only on payment pages in sandbox mode, with the provider's published test cards. On a live payment page we stop and say so in the report.</p></div>
+    <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></div><h3>Non-intrusive pre-scan</h3><p>The PCI pre-scan checks public web ports, TLS, certificates and headers. We never try to exploit, bypass or access anything that is not public.</p></div>
+    <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Confidential reports</h3><p>Each report goes only to the client who requested it and is deleted after 90 days by default.</p></div>
+    <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M9 9h6v6H9z"/></svg></div><h3>EU-based, GDPR</h3><p>Run from Riga, Latvia. Analytics only with your consent, no ads, no data selling. <a href="/privacy/">Privacy Policy</a></p></div>
+    <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>You make the decision</h3><p>Reports give evidence and fixes. The onboarding decision always stays with your underwriter. <a href="/terms/">Terms</a></p></div>
+  </div>
+</div></section>
+
 <section id="pilot"><div class="wrap pilot">
   <div>
     <div class="kicker">Free pilot</div>
@@ -561,6 +570,7 @@ footer a:hover{color:#fff}
     <select name="volume" class="full"><option value="">New merchants per month</option><option>1–10</option><option>10–50</option><option>50–200</option><option>200+</option></select>
     <textarea name="message" placeholder="Merchant websites for the pilot, or anything you'd like us to know"></textarea>
     <button class="btn full" type="submit">Request a free pilot</button>
+    <div class="full" style="font-size:13px;color:#64748b">By submitting you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</div>
     <div class="ok-msg" id="lok">Thank you — we'll get back to you within one business day.</div>
     <div class="err full" id="lerr"></div>
   </form>
@@ -584,7 +594,7 @@ footer a:hover{color:#fff}
 
 <footer><div class="wrap">
   <div><a class="logo" href="#">preboard<em>it</em><i></i></a><br><span style="display:block;margin-top:10px">Pre-boarding risk checks for PSPs, acquirers and ISOs.<br><a href="mailto:info@preboardit.com">info@preboardit.com</a> · <a href="https://t.me/pboardit" target="_blank" rel="noopener">Telegram @pboardit</a></span></div>
-  <div style="text-align:right">© 2026 Preboardit · <a href="/guides/">Guides</a><br>Made by <a href="https://aleksandrssuslovs.life" target="_blank" rel="noopener">AS Life</a></div>
+  <div style="text-align:right">© 2026 Preboardit · <a href="/for-psps/">For PSPs</a> · <a href="/for-merchants/">For merchants</a> · <a href="/pricing/">Pricing</a> · <a href="/guides/">Guides</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="#" onclick="pbCookieSettings();return false">Cookies</a><br>Made by <a href="https://aleksandrssuslovs.life" target="_blank" rel="noopener">AS Life</a></div>
 </div></footer>
 
 <script>
