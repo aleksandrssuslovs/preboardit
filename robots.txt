@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /index_redesign.html
+
+Sitemap: https://preboardit.com/sitemap.xml
