@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/js/consent.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1220">
+<title>KYB Document Checks for Merchant Onboarding (Early Access) | Preboardit</title>
+<meta name="description" content="Coming soon: automated KYB document checks for PSPs and acquirers. Compare merchant company documents with public registries and the website, and flag every mismatch.">
+<link rel="canonical" href="https://preboardit.com/kyb-document-checks/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://preboardit.com/kyb-document-checks/"><meta property="og:site_name" content="Preboardit">
+<meta property="og:title" content="KYB document checks"><meta property="og:description" content="Coming soon: automated KYB document checks for PSPs and acquirers. Compare merchant company documents with public registries and the website, and flag every mismatch."><meta property="og:image" content="https://preboardit.com/img/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "KYB document checks", "url": "https://preboardit.com/kyb-document-checks/", "description": "Coming soon: automated KYB document checks for PSPs and acquirers. Compare merchant company documents with public registries and the website, and flag every mismatch.", "dateModified": "2026-12-26", "isPartOf": {"@id": "https://preboardit.com/#website"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Preboardit", "item": "https://preboardit.com/"}, {"@type": "ListItem", "position": 2, "name": "KYB document checks", "item": "https://preboardit.com/kyb-document-checks/"}]}]</script>
+<style>@font-face{font-family:"DM Sans";font-style:normal;font-display:swap;font-weight:400 700;src:url(/fonts/dm-sans.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/manrope-800.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/jbmono-400.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/jbmono-500.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:"DM Sans",system-ui,sans-serif;color:#0f172a;background:#fff;line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:#2563eb}.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:50;background:#0B1220;padding-top:env(safe-area-inset-top);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{color:#fff;font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:23px;letter-spacing:-1px;text-decoration:none;display:inline-flex;align-items:flex-end;line-height:1}
+.logo em{font-style:normal;color:#60a5fa}.logo i{width:6px;height:6px;border-radius:1.5px;background:#60a5fa;display:inline-block;margin:0 0 3px 2px}
+.btn{display:inline-block;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:10px 18px;font-size:15px}
+.hero{background:#0B1220;color:#fff;padding:56px 0 48px}.hero .kick{color:#60a5fa;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-1.5px;margin:12px 0 14px;max-width:860px}
+.hero p{color:#cbd5e1;max-width:720px;font-size:18px}.meta{color:#94a3b8;font-size:14px;margin-top:18px}
+article{max-width:760px;margin:0 auto;padding:44px 24px 24px}
+article h2{font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:28px;letter-spacing:-.6px;margin:40px 0 12px;line-height:1.2}
+article h3{font-size:19px;margin:26px 0 8px}article p{margin:0 0 14px}article ul,article ol{margin:0 0 16px 22px}article li{margin:6px 0}
+.tldr{background:#f1f5ff;border-left:4px solid #2563eb;border-radius:10px;padding:16px 20px;margin:0 0 26px}
+.check{list-style:none;margin-left:0}.check li{padding-left:30px;position:relative}.check li:before{content:"";position:absolute;left:0;top:7px;width:18px;height:18px;border-radius:5px;border:2px solid #2563eb}
+table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e2e8f0;vertical-align:top}th{background:#f8fafc;font-weight:700}
+.cta{background:#0B1220;color:#fff;border-radius:18px;padding:28px;margin:40px 0 10px}.cta h2{color:#fff;margin-top:0}.cta p{color:#cbd5e1}
+.note{color:#64748b;font-size:14px;border-top:1px solid #e2e8f0;padding-top:16px;margin-top:30px}
+footer{background:#0B1220;color:#94a3b8;font-size:14px;padding:30px 0;margin-top:40px}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:#cbd5e1}
+@media(max-width:560px){body{font-size:16px}.hero{padding:38px 0 34px}article{padding-top:30px}th,td{padding:8px}}
+.steps{counter-reset:s;list-style:none;margin:0 0 20px}.steps>li{counter-increment:s;position:relative;padding:0 0 22px 56px;margin:0}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:12px;background:#0B1220;color:#fff;font:800 17px Manrope,system-ui;display:flex;align-items:center;justify-content:center}
+.steps>li h3{margin:6px 0 6px}
+.shot{display:block;margin:6px 0 10px;border:1px solid #e2e8f0;border-radius:12px;max-width:100%;height:auto;box-shadow:0 10px 30px rgba(15,23,42,.08)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0 20px}.grid2 a{text-decoration:none}
+.card2{border:1px solid #e2e8f0;border-radius:14px;padding:16px 18px;color:#0f172a;display:block}.card2 b{display:block;font-size:18px;margin-bottom:4px}.card2 span{color:#475569;font-size:15px}
+.soon{display:inline-block;background:#e0e7ff;color:#3730a3;font:700 12px "DM Sans";letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.wl{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:22px;margin:30px 0}.wl h2{margin-top:0}
+.wl form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wl input,.wl select,.wl textarea{font:inherit;font-size:15px;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;width:100%;background:#fff}
+.wl textarea,.wl .full{grid-column:1/-1}.wl button{border:0;cursor:pointer;font:inherit;font-weight:600}
+.okm{display:none;color:#15803d;font-weight:600}.errm{display:none;color:#b91c1c}
+.q{border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px;margin:0 0 10px}.q p{margin:0 0 10px;font-weight:600}.q small{display:block;color:#64748b;font-weight:400;font-size:14px;margin-top:2px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}.opts label{border:1px solid #cbd5e1;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;user-select:none}
+.opts input{position:absolute;opacity:0;pointer-events:none}.opts input:checked+span{color:#fff}.opts label:has(input:checked){background:#2563eb;border-color:#2563eb;color:#fff}
+.grp{font:800 13px Manrope,system-ui;letter-spacing:1.5px;text-transform:uppercase;color:#2563eb;margin:26px 0 10px}
+#res{scroll-margin-top:84px;display:none;background:#0B1220;color:#fff;border-radius:18px;padding:24px;margin:24px 0}#res h2{color:#fff;margin:0 0 6px}#res p{color:#cbd5e1}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:12px 0 16px}.bar i{display:block;height:100%;background:#22c55e;width:0;transition:width .6s}
+#fix li{margin:8px 0;color:#e2e8f0}#fix b{color:#fff}
+.pill{display:inline-block;font:700 12px "DM Sans";padding:3px 9px;border-radius:99px;margin-right:6px}.pill.r{background:#fee2e2;color:#991b1b}.pill.a{background:#fef3c7;color:#92400e}
+@media(max-width:560px){.grid2,.wl form{grid-template-columns:1fr}.steps>li{padding-left:48px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="/" aria-label="Preboardit home">preboard<em>it</em><i></i></a><a class="btn" href="/#pilot">Free audit</a></div></nav>
+<header class="hero"><div class="wrap"><div class="kick">Roadmap · KYB</div><h1>KYB document checks</h1><p>Compare a merchant's company documents with the registry and the website, and see every mismatch in one report.</p></div></header>
+<article>
+<p><span class="soon">Coming soon · early access</span></p>
+<div class="tldr"><b>The next step after the website audit:</b> check the merchant's company documents against public registries and against what the website says, and flag every mismatch before an analyst opens the file.</div>
+<h2>The problem</h2>
+<p>KYB is where onboarding slows down most. Analysts compare a certificate of incorporation, a register extract, a shareholder list and a proof of address with each other, with the registry and with the website, line by line. Mismatches are easy to miss and every miss is a compliance risk.</p>
+<h2>What it will check</h2>
+<ul class="check">
+<li>Company name, registration number and address: documents vs registry vs website</li>
+<li>Directors and shareholders listed in the documents vs the registry extract</li>
+<li>Document dates: how recent the extract and proof of address are, against your policy</li>
+<li>Business activity in the documents vs what the website actually sells</li>
+<li>Missing documents for the jurisdiction and company type</li>
+<li>A single PDF with every mismatch, the source of each value and what to request from the merchant</li>
+</ul>
+<h2>What it won't do</h2>
+<p>It won't make the KYB decision, replace sanctions and PEP screening, or verify identity documents of individuals. It prepares the file so your analyst reviews mismatches instead of retyping data.</p>
+<h2>Available today</h2>
+<p>The website audit already checks the company details shown on the site against public registries. <a href="/how-it-works/">See how the audit works</a>.</p>
+<div class="wl" id="early"><h2>Get early access</h2><p>We're building this with a small group of PSPs and acquirers. Tell us which jurisdictions and documents matter most to you.</p>
+<form data-pb="Early access: KYB document checks">
+<input name="name" placeholder="Name" required><input name="company" placeholder="Company" required>
+<input name="email" type="email" placeholder="Work e-mail" required class="full">
+<select name="jurisdictions" class="full" aria-label="Main merchant jurisdictions"><option value="">Main merchant jurisdictions</option><option>UK</option><option>EU</option><option>UK + EU</option><option>Other / global</option></select>
+<textarea name="message" rows="3" placeholder="What would you like it to check? (optional)"></textarea>
+<input type="text" name="_honey" style="display:none">
+<button class="btn full" type="submit">Join early access</button>
+<div class="full" style="font-size:13px;color:#64748b">By submitting you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</div>
+<div class="okm full">Thank you, we'll be in touch within one business day.</div><div class="errm full"></div>
+</form></div>
+</article>
+<footer><div class="wrap"><div><a class="logo" href="/">preboard<em>it</em><i></i></a><br>Merchant website audits for PSPs, acquirers and ISOs · <a href="mailto:info@preboardit.com">info@preboardit.com</a></div><div>© 2026 Preboardit · <a href="/how-it-works/">How it works</a> · <a href="/check/">Free check</a> · <a href="/industries/">Industries</a> · <a href="/pricing/">Pricing</a> · <a href="/guides/">Guides</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="#" onclick="pbCookieSettings();return false">Cookies</a><br>Made by <a href="https://aleksandrssuslovs.life" target="_blank" rel="noopener">AS Life</a></div></div></footer>
+<script>
+const FORM_TO="https://formsubmit.co/ajax/9cf4771af976f0ab4de8e80e0cdbfd9a";
+async function pbSend(form,extra){
+  const fd=new FormData(form); Object.entries(extra||{}).forEach(([k,v])=>fd.append(k,v));
+  const r=await fetch(FORM_TO,{method:"POST",headers:{"Accept":"application/json"},body:fd});
+  let d={}; try{d=await r.json()}catch(e){}
+  if(!r.ok||d.success===false||d.success==="false") throw new Error(d.message||"send failed");
+}
+document.querySelectorAll("form[data-pb]").forEach(f=>f.addEventListener("submit",async e=>{
+  e.preventDefault(); const b=f.querySelector("button"), ok=f.querySelector(".okm"), er=f.querySelector(".errm"), lab=b.textContent;
+  er.style.display="none"; b.disabled=true; b.textContent="Sending…";
+  try{ await pbSend(f,{_subject:f.dataset.pb, page:location.pathname, extra:(window.pbExtra?window.pbExtra():"")}); f.reset(); ok.style.display="block"; }
+  catch(x){ er.textContent="Couldn't send. Please e-mail info@preboardit.com"; er.style.display="block"; }
+  b.disabled=false; b.textContent=lab;
+}));
+</script>
+</body>
+</html>

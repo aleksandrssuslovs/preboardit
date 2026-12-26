@@ -26,9 +26,12 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"DM Sans";font-style:normal;font-display:swap;font-weight:400 700;src:url(/fonts/dm-sans.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/manrope-800.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/jbmono-400.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/jbmono-500.woff2) format("woff2")}
+
 :root{--navy:#0b1220;--navy2:#16294a;--navy3:#1d3b6b;--blue:#2563eb;--blue2:#1d4ed8;--sky:#7dd3fc;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f8fafc;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -140,7 +143,7 @@ h2{font-size:40px;letter-spacing:-1px;line-height:1.1;margin-bottom:14px}
 .tab:hover{border-color:#93c5fd}
 .viewer{position:relative;height:620px;perspective:1600px;overflow-x:clip}
 .page{position:absolute;top:0;width:min(440px,70%);border-radius:10px;overflow:hidden;box-shadow:0 30px 70px rgba(15,23,42,.22),0 0 0 1px rgba(15,23,42,.06);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s;background:#fff}
-.page img{width:100%}
+.page img{width:100%;height:auto;display:block}
 .viewer .page{left:50%;transform:translateX(-50%) translateY(30px) scale(.9);opacity:0;pointer-events:none}
 .viewer .page.on{transform:translateX(-50%);opacity:1;pointer-events:auto;z-index:3}
 .viewer .page.prev{transform:translateX(-92%) rotate(-6deg) scale(.86);opacity:.55;z-index:1}
@@ -352,9 +355,9 @@ footer a:hover{color:#fff}
   <a class="logo" href="#" aria-label="Preboardit">preboard<em>it</em><i></i></a>
   <div class="links">
     <a class="hide" href="#checks">What we check</a>
-    <a class="hide" href="#report">Report</a>
+    <a class="hide" href="/how-it-works/">How it works</a>
     <a class="hide" href="#pci">PCI pre-scan</a>
-    <a class="hide" href="#roadmap">Roadmap</a>
+    <a class="hide" href="/check/">Free check</a>
     <a class="hide" href="/pricing/">Pricing</a>
     <a class="hide" href="/guides/">Guides</a>
     <a class="btn small" href="#pilot">Request a pilot</a>
@@ -368,8 +371,8 @@ footer a:hover{color:#fff}
     <p class="lead">Paste a merchant's website. Our agent reads every page, goes through checkout with test cards and scans the web ports — then hands you a PDF against Visa and Mastercard rules, PCI DSS and consumer law, with evidence and a fix for every finding.</p>
     <div class="roadline">
       <a class="rl" href="#checks"><i></i><small>Live</small> Website audit + PCI pre-scan</a>
-      <a class="rl soon" href="#roadmap"><i></i><small>Next</small> KYB document checks</a>
-      <a class="rl soon" href="#roadmap"><i></i><small>Next</small> Ongoing merchant monitoring</a>
+      <a class="rl soon" href="/kyb-document-checks/"><i></i><small>Next</small> KYB document checks</a>
+      <a class="rl soon" href="/merchant-monitoring/"><i></i><small>Next</small> Ongoing merchant monitoring</a>
     </div>
 
     <div class="check" id="try">
@@ -437,10 +440,10 @@ footer a:hover{color:#fff}
     </div>
       <div class="gal-cta"><a class="btn" href="sample-report.pdf" target="_blank">Sample audit (PDF)</a><a class="btn dark" href="sample-prescan.pdf" target="_blank">Sample pre-scan</a></div></div>
     <div class="viewer" id="viewer">
-      <a class="page on" href="sample-report.pdf" target="_blank"><img src="https://preboardit.com/img/p-cover.jpg" alt="Merchant Compliance Audit — cover page with risk status" loading="lazy"></a>
-      <a class="page next" href="sample-report.pdf#page=2" target="_blank"><img src="https://preboardit.com/img/p-scheme.jpg" alt="Card scheme compliance table" loading="lazy"></a>
-      <a class="page" href="sample-report.pdf#page=8" target="_blank"><img src="https://preboardit.com/img/p-payments.jpg" alt="Checkout and test payments results" loading="lazy"></a>
-      <a class="page prev" href="sample-prescan.pdf" target="_blank"><img src="https://preboardit.com/img/p-prescan.jpg" alt="PCI External Vulnerability Pre-Scan summary" loading="lazy"></a>
+      <a class="page on" href="sample-report.pdf" target="_blank"><img src="/img/p-cover.jpg" alt="Merchant Compliance Audit — cover page with risk status" width="760" height="1074" loading="lazy" decoding="async"></a>
+      <a class="page next" href="sample-report.pdf#page=2" target="_blank"><img src="/img/p-scheme.jpg" alt="Card scheme compliance table" width="760" height="1074" loading="lazy" decoding="async"></a>
+      <a class="page" href="sample-report.pdf#page=8" target="_blank"><img src="/img/p-payments.jpg" alt="Checkout and test payments results" width="760" height="1074" loading="lazy" decoding="async"></a>
+      <a class="page prev" href="sample-prescan.pdf" target="_blank"><img src="/img/p-prescan.jpg" alt="PCI External Vulnerability Pre-Scan summary" width="760" height="1074" loading="lazy" decoding="async"></a>
     </div>
   </div>
 </div></section>
@@ -506,9 +509,9 @@ footer a:hover{color:#fff}
   <div class="road">
     <div class="card rv"><span class="stage live">Live now</span><h3>Website audit and PCI pre-scan</h3><p>Visa and Mastercard rules, consumer law, checkout with test payments, and an ASV-style scan of the web ports, delivered as two PDFs.</p></div>
     <div class="card rv"><span class="stage next">Next</span><h3>KYB document checks</h3><p>Upload the onboarding pack and get it checked against the registry and the website.</p>
-      <ul><li>Certificate of incorporation and registry extract</li><li>Directors and UBOs, articles of association</li><li>Proof of address and bank statements</li><li>Mismatches with the website and registry flagged</li></ul></div>
+      <ul><li>Certificate of incorporation and registry extract</li><li>Directors and UBOs, articles of association</li><li>Proof of address and bank statements</li><li>Mismatches with the website and registry flagged</li></ul><p style="margin-top:12px"><a href="/kyb-document-checks/">Get early access →</a></p></div>
     <div class="card rv"><span class="stage next">Next</span><h3>Ongoing merchant monitoring</h3><p>Boarded merchants are re-checked on a schedule, and you get an alert when something changes.</p>
-      <ul><li>New or prohibited products on the site</li><li>Policies removed or changed</li><li>Checkout, descriptor or domain changes</li><li>New PCI scan failures</li></ul></div>
+      <ul><li>New or prohibited products on the site</li><li>Policies removed or changed</li><li>Checkout, descriptor or domain changes</li><li>New PCI scan failures</li></ul><p style="margin-top:12px"><a href="/merchant-monitoring/">Get early access →</a></p></div>
   </div>
   <p class="road-note">Pilot partners decide what we build first. <a href="#pilot" style="color:var(--blue);font-weight:600;text-decoration:none">Join the pilot →</a></p>
 </div></section>
@@ -533,7 +536,7 @@ footer a:hover{color:#fff}
 <section class="alt" id="about"><div class="wrap">
   <div class="kicker">Who builds it</div>
   <div class="founder rv">
-    <img class="avatar" src="https://preboardit.com/img/aleksandrs.jpg" alt="Aleksandrs Suslovs, founder of Preboardit" width="160" height="160">
+    <img class="avatar" src="/img/aleksandrs.jpg" loading="lazy" decoding="async" alt="Aleksandrs Suslovs, founder of Preboardit" width="160" height="160">
     <div>
       <h3>Aleksandrs Suslovs</h3>
       <div class="role">Founder · payments onboarding &amp; KYB</div>
@@ -570,8 +573,8 @@ footer a:hover{color:#fff}
     <input name="name" placeholder="Name" required>
     <input name="company" placeholder="Company" required>
     <input name="email" type="email" placeholder="Work e-mail" required>
-    <select name="role"><option value="">Company type</option><option>PSP / acquirer</option><option>ISO / agent</option><option>Merchant</option><option>Consultancy</option><option>Other</option></select>
-    <select name="volume" class="full"><option value="">New merchants per month</option><option>1–10</option><option>10–50</option><option>50–200</option><option>200+</option></select>
+    <select name="role" aria-label="Company type"><option value="">Company type</option><option>PSP / acquirer</option><option>ISO / agent</option><option>Merchant</option><option>Consultancy</option><option>Other</option></select>
+    <select name="volume" class="full" aria-label="New merchants per month"><option value="">New merchants per month</option><option>1–10</option><option>10–50</option><option>50–200</option><option>200+</option></select>
     <textarea name="message" placeholder="Merchant websites for the pilot, or anything you'd like us to know"></textarea>
     <button class="btn full" type="submit">Request a free pilot</button>
     <div class="full" style="font-size:13px;color:#64748b">By submitting you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</div>
@@ -598,7 +601,7 @@ footer a:hover{color:#fff}
 
 <footer><div class="wrap">
   <div><a class="logo" href="#">preboard<em>it</em><i></i></a><br><span style="display:block;margin-top:10px">Pre-boarding risk checks for PSPs, acquirers and ISOs.<br><a href="mailto:info@preboardit.com">info@preboardit.com</a> · <a href="https://t.me/pboardit" target="_blank" rel="noopener">Telegram @pboardit</a></span></div>
-  <div style="text-align:right">© 2026 Preboardit · <a href="/for-psps/">For PSPs</a> · <a href="/for-merchants/">For merchants</a> · <a href="/pricing/">Pricing</a> · <a href="/guides/">Guides</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="#" onclick="pbCookieSettings();return false">Cookies</a><br>Made by <a href="https://aleksandrssuslovs.life" target="_blank" rel="noopener">AS Life</a></div>
+  <div style="text-align:right">© 2026 Preboardit · <a href="/for-psps/">For PSPs</a> · <a href="/for-merchants/">For merchants</a> · <a href="/pricing/">Pricing</a> · <a href="/how-it-works/">How it works</a> · <a href="/check/">Free check</a> · <a href="/industries/">Industries</a> · <a href="/guides/">Guides</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="#" onclick="pbCookieSettings();return false">Cookies</a><br>Made by <a href="https://aleksandrssuslovs.life" target="_blank" rel="noopener">AS Life</a></div>
 </div></footer>
 
 <script>

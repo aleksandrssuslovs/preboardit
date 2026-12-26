@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preboardit — merchant website audits for PSPs, acquirers and ISOs</title>
+<meta name="description" content="Paste a merchant's website and get a PDF audit against Visa and Mastercard rules, PCI DSS and consumer law, plus an ASV-style PCI vulnerability pre-scan. For PSPs, acquirers and ISOs.">
+<meta property="og:title" content="Preboardit — know what underwriting will find before the PSP does">
+<meta property="og:description" content="Merchant website audit against Visa & Mastercard rules, test payments and a PCI vulnerability pre-scan.">
+<meta property="og:image" content="https://preboardit.com/img/p-cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563EB'/%3E%3Ctext x='8' y='23' font-family='Arial,Helvetica,sans-serif' font-weight='800' font-size='21' fill='white'%3Ep%3C/text%3E%3Crect x='21' y='18' width='5' height='5' rx='1' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"DM Sans";font-style:normal;font-display:swap;font-weight:400 700;src:url(/fonts/dm-sans.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/manrope-800.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/jbmono-400.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/jbmono-500.woff2) format("woff2")}
+
+:root{--ink:#0b1220;--ink2:#334155;--mut:#64748b;--line:#e5e7eb;--line2:#d1d5db;--paper:#fafaf7;--white:#fff;--acc:#2563eb;--acc2:#1d4ed8;--accbg:#eff4ff;--ok:#15803d;--okbg:#ecfdf3;--bad:#b91c1c;--badbg:#fef2f2;--warn:#a16207;--warnbg:#fefce8;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--head:"Manrope",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.02em}
+
+/* logo */
+.logo{font-family:var(--head);font-weight:800;font-size:22px;letter-spacing:-.045em;text-decoration:none;color:var(--ink);display:inline-flex;align-items:flex-end;line-height:1}
+.logo em{font-style:normal;color:var(--acc)}
+.logo i{width:6px;height:6px;border-radius:1px;background:var(--acc);display:inline-block;margin:0 0 3px 2px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+nav .links{display:flex;gap:30px;align-items:center}
+nav .links a{color:var(--ink2);text-decoration:none;font-size:14.5px}
+nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:#fff!important;border:1px solid var(--ink);border-radius:8px;padding:12px 20px;font:500 15px "Inter";cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{background:#1e293b;border-color:#1e293b}
+.btn.acc{background:var(--acc);border-color:var(--acc)}.btn.acc:hover{background:var(--acc2);border-color:var(--acc2)}
+.btn.line{background:transparent;color:var(--ink)!important;border-color:var(--line2)}.btn.line:hover{border-color:var(--ink)}
+.btn.small{padding:8px 14px;font-size:14px}
+
+/* hero */
+.hero{padding:76px 0 64px;border-bottom:1px solid var(--line);background:var(--paper)}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.over{font:500 13px "Inter";color:var(--mut);display:flex;gap:10px;align-items:center}
+.over b{font-weight:600;color:var(--acc)}
+h1{font-size:54px;line-height:1.04;font-weight:800;letter-spacing:-.035em;margin:18px 0 20px}
+.lead{font-size:18px;color:var(--ink2);max-width:540px}
+.check{margin-top:30px;background:#fff;border:1px solid var(--line2);border-radius:12px;padding:14px}
+.check form{display:grid;grid-template-columns:1fr auto;gap:10px}
+.check form #url{grid-column:1/-1}
+.check input{width:100%;border:1px solid var(--line);border-radius:8px;padding:13px 14px;font:15.5px "Inter";color:var(--ink);background:#fff}
+.check input:focus,.form input:focus,.form select:focus,.form textarea:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.check .row2{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--mut);gap:10px;flex-wrap:wrap}
+.check .row2 a{color:var(--acc);text-decoration:none;font-weight:500}
+.covers{margin-top:22px;font-size:13.5px;color:var(--mut)}
+.covers span{color:var(--ink2)}
+.err{color:var(--bad);font-size:14px;margin-top:10px;display:none}
+.ok-msg{display:none;color:var(--ok);font-weight:500;grid-column:1/-1}
+
+/* live checklist */
+.run{background:#fff;border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+.run .rh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.run .rh b{font:500 13px var(--mono);color:var(--ink)}
+.run .rh .tm{font-family:var(--mono)}
+.run ul{list-style:none;padding:6px 18px 8px}
+.run li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #f1f3f5;font-size:14px;color:#9ca3af;transition:color .3s}
+.run li:last-child{border-bottom:0}
+.run li.on{color:var(--ink)}
+.run .ic{width:16px;height:16px;border-radius:50%;border:1.5px solid #d1d5db;flex:none;position:relative}
+.run li.go .ic{border-color:var(--acc);border-right-color:transparent;animation:spin .8s linear infinite}
+.run li.ok .ic{border-color:var(--ok);background:var(--ok)}
+.run li.ok .ic:after{content:"";position:absolute;left:4.5px;top:1.5px;width:3.5px;height:7px;border:solid #fff;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.run li.fail .ic{border-color:var(--bad);background:var(--bad)}
+.run li.fail .ic:after{content:"";position:absolute;left:6px;top:3px;width:1.6px;height:5px;background:#fff;box-shadow:0 6.5px 0 #fff}
+.run .t{flex:1}
+.run .r{font:12px var(--mono);padding:2px 8px;border-radius:4px;opacity:0;transition:opacity .3s}
+.run li.ok .r,.run li.fail .r{opacity:1}
+.r.g{background:var(--okbg);color:var(--ok)}.r.x{background:var(--badbg);color:var(--bad)}.r.n{background:#f3f4f6;color:var(--ink2)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.run .rf{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--line);background:var(--paper);opacity:.35;transition:opacity .4s}
+.run .rf.on{opacity:1}
+.run .rf img{width:38px;border:1px solid var(--line2);border-radius:3px}
+.run .rf b{display:block;font:600 14px "Inter"}
+.run .rf span{font-size:12.5px;color:var(--mut)}
+.run .rf .sc{margin-left:auto;text-align:right}
+.run .rf .sc b{font:600 20px var(--head)}
+
+/* numbers row */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.nums div{padding:30px 28px;border-right:1px solid var(--line)}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font:800 34px var(--head);letter-spacing:-.03em}
+.nums span{color:var(--mut);font-size:14px}
+
+/* sections */
+section{padding:96px 0;scroll-margin-top:64px}
+section.paper{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;margin-bottom:48px;align-items:end}
+h2{font-size:40px;line-height:1.08;font-weight:800;letter-spacing:-.03em}
+.sh p{color:var(--ink2);font-size:17px}
+
+/* checks list */
+.list{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
+.item{display:grid;grid-template-columns:56px 1fr;padding:26px 28px 26px 0;border-bottom:1px solid var(--line)}
+.item:nth-child(odd){border-right:1px solid var(--line)}
+.item:nth-child(even){padding-left:28px}
+.item .n{font:500 13px var(--mono);color:var(--acc);padding-top:4px}
+.item h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.item p{color:var(--ink2);font-size:15px}
+
+/* report pages */
+.pages{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pg a{display:block;text-decoration:none}
+.pg .im{border:1px solid var(--line2);border-radius:6px;overflow:hidden;background:#fff;transition:transform .25s,box-shadow .25s}
+.pg a:hover .im{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,23,42,.12)}
+.pg b{display:block;margin-top:14px;font:600 15px "Inter"}
+.pg span{color:var(--mut);font-size:14px}
+.pg-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+
+/* pci */
+.pci{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.pci ul{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
+.pci li{padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink2);font-size:15px}
+.pci li b{color:var(--ink);font-weight:600}
+.pci .note{margin-top:16px;font-size:13.5px;color:var(--mut)}
+.scan{background:#fff;border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+.scan .sh2{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.scan .sh2 b{font:600 15px "Inter"}
+.scan .sh2 small{display:block;color:var(--mut);font:12px var(--mono);margin-top:2px}
+.verdict{font:600 12px var(--mono);padding:6px 10px;border-radius:5px;background:var(--bad);color:#fff;letter-spacing:.06em}
+.scan table{width:100%;border-collapse:collapse;font-size:14px}
+.scan td{padding:12px 20px;border-bottom:1px solid #f1f3f5;color:var(--ink2);vertical-align:middle}
+.scan tr:last-child td{border-bottom:0}
+.scan td:first-child{font:13px var(--mono);color:var(--ink);width:96px}
+.scan td:last-child{text-align:right;width:80px}
+.sev{font:500 11px var(--mono);padding:1px 6px;border-radius:3px;margin-left:6px}
+.sev.m{background:var(--warnbg);color:var(--warn)}.sev.l{background:#f3f4f6;color:var(--mut)}
+.st{font:600 11px var(--mono);padding:3px 8px;border-radius:4px;letter-spacing:.04em}
+.st.f{background:var(--badbg);color:var(--bad)}.st.p{background:var(--okbg);color:var(--ok)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.step{padding:28px 28px 0 0}
+.step+.step{padding-left:28px;border-left:1px solid var(--line)}
+.step .n{font:500 13px var(--mono);color:var(--acc)}
+.step h3{font-size:19px;font-weight:700;margin:10px 0 6px}
+.step p{color:var(--ink2);font-size:15px}
+
+/* compare */
+table.cmp{width:100%;border-collapse:collapse;font-size:15px;border-top:1px solid var(--ink)}
+.cmp th,.cmp td{padding:16px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp th{font:500 13px "Inter";color:var(--mut)}
+.cmp td:first-child{width:28%;font-weight:500}
+.cmp td:nth-child(2){color:var(--mut);width:30%;padding-right:20px}
+.cmp td:nth-child(3){color:var(--ink)}
+.cmp th:nth-child(3){color:var(--acc)}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#fff}
+.plan{padding:28px 24px;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.plan:last-child{border-right:0}
+.plan.hl{box-shadow:inset 0 3px 0 var(--acc)}
+.plan .pn{font:700 18px var(--head)}
+.plan .pf{color:var(--mut);font-size:14px;min-height:42px}
+.plan .pp{font:800 38px var(--head);letter-spacing:-.03em;margin-top:10px}
+.plan .pp small{font:400 14px "Inter";color:var(--mut);letter-spacing:0}
+.plan .ps{color:var(--ink2);font-size:14px;min-height:44px}
+.plan ul{list-style:none;margin:16px 0 22px;flex:1;border-top:1px solid var(--line);padding-top:12px}
+.plan li{font-size:14px;padding:6px 0;color:var(--ink2)}
+.plan li:before{content:"—";color:var(--acc);margin-right:8px}
+.pnote{margin-top:18px;color:var(--mut);font-size:14px}
+
+/* founder */
+.founder{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.founder blockquote{font:600 26px/1.35 var(--head);letter-spacing:-.02em;color:var(--ink)}
+.founder .who{margin-top:22px;font-size:15px;color:var(--mut)}
+.founder .who b{display:block;color:var(--ink);font-weight:600;font-size:16px}
+.founder p{color:var(--ink2);margin-bottom:14px}
+.contacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+
+/* pilot */
+.pilot{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.pilot ul{list-style:none;margin-top:22px;border-top:1px solid var(--line)}
+.pilot li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink2);font-size:15px}
+.form{background:#fff;border:1px solid var(--line2);border-radius:12px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form input,.form select,.form textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:12px 13px;font:15px "Inter";color:var(--ink);background:#fff}
+.form textarea{grid-column:1/-1;min-height:100px;resize:vertical}
+.form .full{grid-column:1/-1}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.faq .qs{border-top:1px solid var(--ink)}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{font-weight:600;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--mut);font-weight:400;font-size:22px;line-height:1;transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--ink2);margin-top:10px;font-size:15px}
+
+/* final */
+.final{background:var(--ink);color:#fff;padding:84px 0}
+.final .wrap{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.final h2{color:#fff;max-width:620px}
+.final p{color:#9ca3af;margin-top:12px}
+.final .btn{background:#fff;color:var(--ink)!important;border-color:#fff}
+.final .btn:hover{background:#e5e7eb}
+.final .btn.line{background:transparent;color:#fff!important;border-color:#475569}
+footer{background:var(--ink);color:#9ca3af;padding:0 0 40px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid #1f2937;padding-top:32px}
+footer .logo{color:#fff}
+footer .logo em,footer .logo i{color:#60a5fa}
+footer .logo i{background:#60a5fa}
+footer a{color:#d1d5db;text-decoration:none}
+footer a:hover{color:#fff}
+.fcol{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:960px){
+ .hero .wrap,.sh,.pci,.founder,.pilot,.faq{grid-template-columns:1fr;gap:36px}
+ .sh{align-items:start}
+ h1{font-size:40px}h2{font-size:32px}
+ nav .links a.hide{display:none}
+ .nums{grid-template-columns:1fr 1fr}.nums div:nth-child(2){border-right:0}.nums div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .list{grid-template-columns:1fr}.item:nth-child(odd){border-right:0}.item:nth-child(even){padding-left:0}
+ .pages{grid-template-columns:1fr 1fr}
+ .plans{grid-template-columns:1fr 1fr}.plan:nth-child(2){border-right:0}.plan:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ section{padding:68px 0}
+}
+@media(max-width:600px){
+ .wrap{padding:0 20px}
+ h1{font-size:34px}h2{font-size:28px}
+ .hero{padding:44px 0 48px}
+ .check form{grid-template-columns:1fr}
+ .nums div{padding:22px 18px}.nums b{font-size:26px}
+ .steps{grid-template-columns:1fr}.step,.step+.step{padding:24px 0;border-left:0;border-bottom:1px solid var(--line)}
+ .plans{grid-template-columns:1fr}.plan{border-right:0;border-bottom:1px solid var(--line)}
+ .form{grid-template-columns:1fr}
+ .cmp td:nth-child(2),.cmp th:nth-child(2){display:none}.cmp td:first-child{width:40%}
+ .scan td{padding:11px 14px}.scan td:first-child{width:80px}
+ .founder blockquote{font-size:21px}
+ .final{padding:60px 0}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#" aria-label="Preboardit home">preboard<em>it</em><i></i></a>
+  <div class="links">
+    <a class="hide" href="#checks">What we check</a>
+    <a class="hide" href="#report">Sample report</a>
+    <a class="hide" href="#pci">PCI pre-scan</a>
+    <a class="hide" href="#pricing">Pricing</a>
+    <a class="btn small" href="#pilot">Request a pilot</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="over"><b>For PSPs, acquirers and ISOs</b> · merchant onboarding</div>
+    <h1>Know what underwriting will find — before the PSP does.</h1>
+    <p class="lead">Send us a merchant's website. We read every page, go through checkout with test cards and scan the web ports. You get a PDF against Visa and Mastercard rules, PCI DSS and consumer law, with evidence and a fix for every finding.</p>
+    <div class="check" id="try">
+      <form id="f" autocomplete="on">
+        <input id="url" name="url" placeholder="Merchant website, e.g. shop.co.uk" required>
+        <input id="email" name="email" type="email" placeholder="Your work e-mail" required>
+        <button class="btn acc" id="go" type="submit">Get a free audit</button>
+      </form>
+      <div class="row2">
+        <span>The audit and the PCI pre-scan arrive by e-mail, usually within a few hours.</span>
+        <a href="https://t.me/merchantaudit_bot" target="_blank" rel="noopener">Run it now in Telegram →</a>
+      </div>
+      <div class="err" id="err"></div>
+      <div class="ok-msg" id="hok" style="margin-top:12px">Thank you, your audit is queued. The PDF report and the PCI pre-scan will arrive by e-mail. Need it now? <a href="https://t.me/merchantaudit_bot" target="_blank" rel="noopener">Open the Telegram bot</a> and send the link.</div>
+    </div>
+    <p class="covers">Covers <span>Visa Core Rules · Mastercard TPR · PCI DSS v4 · PSD2 / UK SCA · consumer law</span></p>
+  </div>
+
+  <div class="run" aria-hidden="true">
+    <div class="rh"><b id="cu">demo-shop.preboardit.com</b><span class="tm" id="tm">0:00</span></div>
+    <ul id="cl">
+      <li data-r="TLS 1.3" data-c="g"><span class="ic"></span><span class="t">SSL, headers and company details</span><span class="r"></span></li>
+      <li data-r="6 / 6" data-c="g"><span class="ic"></span><span class="t">Legal pages and consumer law</span><span class="r"></span></li>
+      <li data-r="17 / 19" data-c="n"><span class="ic"></span><span class="t">Visa and Mastercard website rules</span><span class="r"></span></li>
+      <li data-r="logged in" data-c="g"><span class="ic"></span><span class="t">Registration and login</span><span class="r"></span></li>
+      <li data-r="iframe" data-c="g"><span class="ic"></span><span class="t">Checkout and payment page</span><span class="r"></span></li>
+      <li data-r="4 / 4" data-c="g"><span class="ic"></span><span class="t">Test cards with and without 3-D Secure</span><span class="r"></span></li>
+      <li data-r="TLS 1.0 :8443" data-c="x" data-fail="1"><span class="ic"></span><span class="t">PCI pre-scan of 13 web ports</span><span class="r"></span></li>
+    </ul>
+    <div class="rf" id="rf"><img src="img/p-cover.jpg" alt=""><div><b>Merchant_Compliance_Audit.pdf</b><span>+ PCI_PreScan.pdf</span></div><div class="sc"><b id="sc">—</b><span>scheme score</span></div></div>
+  </div>
+</div></header>
+
+<div class="wrap"><div class="nums">
+  <div><b>2–10 min</b><span>per merchant, instead of 30–60 minutes by hand</span></div>
+  <div><b>19</b><span>Visa and Mastercard website rules</span></div>
+  <div><b>13</b><span>web ports pre-scanned, PASS / FAIL per port</span></div>
+  <div><b>2 PDFs</b><span>compliance audit and PCI pre-scan</span></div>
+</div></div>
+
+<section id="checks"><div class="wrap">
+  <div class="sh"><h2>Everything an underwriter looks at</h2><p>One checklist, applied the same way to every merchant. Each finding names the page, quotes the evidence and cites the rule it breaks.</p></div>
+  <div class="list">
+    <div class="item"><span class="n">01</span><div><h3>Card scheme website rules</h3><p>Merchant country in checkout, refund acknowledgement, contact and address, delivery terms, brand marks, subscription and free-trial rules. Scored as a percentage.</p></div></div>
+    <div class="item"><span class="n">02</span><div><h3>Legal pages</h3><p>Terms, refunds, delivery, privacy and cookies: present, complete and in line with consumer law where the merchant trades.</p></div></div>
+    <div class="item"><span class="n">03</span><div><h3>Company checks</h3><p>Registry data, legal name and address on the site, domain age, and contact details that actually work.</p></div></div>
+    <div class="item"><span class="n">04</span><div><h3>Risk screening</h3><p>Prohibited and high-risk products, the likely MCC, and Visa high-integrity risk or Mastercard BRAM registration.</p></div></div>
+    <div class="item"><span class="n">05</span><div><h3>Checkout and test payments</h3><p>Registration, login, cart and checkout, then test cards with and without 3-D Secure, approved and declined, and the e-mails the customer gets.</p></div></div>
+    <div class="item"><span class="n">06</span><div><h3>PCI DSS and vulnerability pre-scan</h3><p>Every web port, TLS versions, certificates, cookies, directory listing, outdated software and vulnerable JavaScript, scored the way an ASV does.</p></div></div>
+  </div>
+</div></section>
+
+<section class="paper" id="report"><div class="wrap">
+  <div class="sh"><h2>What you get back</h2><p>Pages from a full audit of our demo merchant. Click a page to open the PDF.</p></div>
+  <div class="pages">
+    <div class="pg"><a href="sample-report.pdf" target="_blank"><div class="im"><img src="img/p-cover.jpg" alt="Audit cover with the overall risk status" loading="lazy"></div><b>Risk status and summary</b><span>Overall rating and what drives it</span></a></div>
+    <div class="pg"><a href="sample-report.pdf#page=2" target="_blank"><div class="im"><img src="img/p-scheme.jpg" alt="Visa and Mastercard rules table" loading="lazy"></div><b>Visa and Mastercard rules</b><span>Result, rule reference and evidence</span></a></div>
+    <div class="pg"><a href="sample-report.pdf#page=8" target="_blank"><div class="im"><img src="img/p-payments.jpg" alt="Checkout and test payment results" loading="lazy"></div><b>Checkout and test payments</b><span>Approved, declined, 3-D Secure</span></a></div>
+    <div class="pg"><a href="sample-prescan.pdf" target="_blank"><div class="im"><img src="img/p-prescan.jpg" alt="PCI vulnerability pre-scan summary" loading="lazy"></div><b>PCI vulnerability pre-scan</b><span>Separate PDF, PASS / FAIL per port</span></a></div>
+  </div>
+  <div class="pg-cta"><a class="btn" href="sample-report.pdf" target="_blank">Open the sample audit</a><a class="btn line" href="sample-prescan.pdf" target="_blank">Open the sample pre-scan</a></div>
+</div></section>
+
+<section id="pci"><div class="wrap pci">
+  <div>
+    <h2>Find what the quarterly ASV scan will fail, first</h2>
+    <ul>
+      <li><b>Every web port:</b> 443, 8443, 2053, 2083, 2087, 2096, 80, 8080 and the others CDNs open by default.</li>
+      <li><b>TLS and certificates</b> on each port: TLS 1.0 and 1.1, expired, self-signed or mismatched certificates.</li>
+      <li><b>Web server issues:</b> directory listing, TRACE, logins over plain HTTP, cookies without Secure or HttpOnly.</li>
+      <li><b>Outdated software:</b> end-of-life PHP, Apache and nginx, and JavaScript libraries with known CVEs.</li>
+      <li><b>ASV scoring:</b> CVSS 4.0 or higher, or an automatic failure, means FAIL. Each item comes with a fix.</li>
+    </ul>
+    <p class="note">A non-intrusive pre-scan, not an official ASV scan. It tells the merchant what to fix before the approved scanning vendor runs.</p>
+  </div>
+  <div class="scan">
+    <div class="sh2"><div><b>PCI External Vulnerability Pre-Scan</b><small>merchant.example · Cloudflare · 9 ports answered</small></div><span class="verdict">FAIL</span></div>
+    <table>
+      <tr><td>443/tcp</td><td>TLS 1.3, certificate valid</td><td><span class="st p">PASS</span></td></tr>
+      <tr><td>8443/tcp</td><td>TLS 1.0 supported<span class="sev m">MED</span></td><td><span class="st f">FAIL</span></td></tr>
+      <tr><td>2083/tcp</td><td>TLS 1.0 supported<span class="sev m">MED</span></td><td><span class="st f">FAIL</span></td></tr>
+      <tr><td>443/tcp</td><td>Directory listing at /uploads/<span class="sev m">MED</span></td><td><span class="st f">FAIL</span></td></tr>
+      <tr><td>443/tcp</td><td>Session cookie without HttpOnly<span class="sev m">MED</span></td><td><span class="st f">FAIL</span></td></tr>
+      <tr><td>443/tcp</td><td>jQuery 1.12.4, CVE-2020-11022<span class="sev m">MED</span></td><td><span class="st f">FAIL</span></td></tr>
+      <tr><td>2096/tcp</td><td>TLS 1.1 supported<span class="sev l">LOW</span></td><td><span class="st p">PASS</span></td></tr>
+    </table>
+  </div>
+</div></section>
+
+<section class="paper"><div class="wrap">
+  <div class="sh"><h2>How it works</h2><p>No integration needed to start.</p></div>
+  <div class="steps">
+    <div class="step"><span class="n">01</span><h3>Send a merchant link</h3><p>Through the form above or our Telegram bot. Enterprise clients can use the API.</p></div>
+    <div class="step"><span class="n">02</span><h3>We check it like an underwriter</h3><p>A real browser reads the legal pages, checks the company, screens products, goes through checkout and scans the web ports.</p></div>
+    <div class="step"><span class="n">03</span><h3>Board with confidence</h3><p>Share the PDF with the merchant, get the issues fixed and keep the report in the onboarding file.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh"><h2>Manual review vs Preboardit</h2><p>The same checklist for every merchant, done in minutes.</p></div>
+  <table class="cmp">
+    <tr><th></th><th>Manual website review</th><th>Preboardit</th></tr>
+    <tr><td>Time per merchant</td><td>30–60 minutes</td><td>2–10 minutes</td></tr>
+    <tr><td>Consistency</td><td>Depends on the analyst</td><td>The same rules every time</td></tr>
+    <tr><td>Rule references</td><td>Rarely written down</td><td>Each finding linked to a Visa, Mastercard or PCI rule</td></tr>
+    <tr><td>Checkout and test payments</td><td>Often skipped</td><td>Included in the full audit</td></tr>
+    <tr><td>PCI / ASV readiness</td><td>Asked for later, if at all</td><td>Pre-scan of every web port, PASS / FAIL</td></tr>
+    <tr><td>For the file and the merchant</td><td>Notes and e-mails</td><td>Two PDFs with evidence and fixes</td></tr>
+  </table>
+</div></section>
+
+<section class="paper" id="pricing"><div class="wrap">
+  <div class="sh"><h2>Pricing</h2><p>Start with a free pilot. Monthly plans include rule updates.</p></div>
+  <div class="plans">
+    <div class="plan"><div class="pn">Pay per audit</div><div class="pf">Try it, no commitment</div><div class="pp">€49 <small>/ audit</small></div><div class="ps">or a pack of 10 for €390, valid 12 months</div>
+      <ul><li>Full audit PDF</li><li>PCI vulnerability pre-scan</li><li>Scheme compliance score</li></ul><a class="btn line" href="#pilot">Get started</a></div>
+    <div class="plan"><div class="pn">Partner</div><div class="pf">ISOs, agents, consultancies</div><div class="pp">€490 <small>/ month</small></div><div class="ps">up to 30 audits, extra audit €19</div>
+      <ul><li>Everything in Pay per audit</li><li>Rule updates included</li><li>Priority support</li><li>Resell as your readiness check</li></ul><a class="btn line" href="#pilot">Get started</a></div>
+    <div class="plan hl"><div class="pn">Pro</div><div class="pf">PSPs and acquirers</div><div class="pp">€990 <small>/ month</small></div><div class="ps">up to 100 audits</div>
+      <ul><li>Everything in Partner</li><li>Team access</li><li>New jurisdictions on request</li></ul><a class="btn acc" href="#pilot">Get started</a></div>
+    <div class="plan"><div class="pn">Enterprise</div><div class="pf">High volume</div><div class="pp">Custom</div><div class="ps">volume pricing</div>
+      <ul><li>Everything in Pro</li><li>API and white-label reports</li><li>Dedicated onboarding</li></ul><a class="btn line" href="#pilot">Talk to us</a></div>
+  </div>
+  <p class="pnote">Self-hosted licence from €15,000. Payment in USDT or USDC.</p>
+</div></section>
+
+<section id="about"><div class="wrap founder">
+  <div>
+    <blockquote>“I reviewed the same merchant websites by hand again and again. Preboardit is the tool I wanted then.”</blockquote>
+    <div class="who"><b>Aleksandrs Suslovs</b>Founder · payments onboarding and KYB</div>
+  </div>
+  <div>
+    <p>I spent almost two years on the risk side of a UK FCA-regulated e-money institution that provides Visa and Mastercard acquiring to high-risk merchants. My work covered merchant onboarding, KYB documentation and traffic checks, and I worked on the payment gateway and merchant integrations.</p>
+    <p>Preboardit runs the checklist I used, the same way for every merchant. It attaches evidence to each finding and gives the merchant fixes they can act on before boarding.</p>
+    <div class="contacts"><a class="btn" href="mailto:info@preboardit.com">info@preboardit.com</a><a class="btn line" href="https://t.me/pboardit" target="_blank" rel="noopener">Telegram @pboardit</a></div>
+  </div>
+</div></section>
+
+<section class="paper" id="pilot"><div class="wrap pilot">
+  <div>
+    <h2>Try it on your own merchants</h2>
+    <p style="color:var(--ink2);margin-top:14px;font-size:17px">Send us two or three merchant websites. Within 24 hours you get full audits, including checkout and test payments, and we go through the results together.</p>
+    <ul><li>No integration, no commitment</li><li>Reports on your real merchants, not a demo</li><li>Your data stays private. We sign an NDA or DPA on request</li></ul>
+  </div>
+  <form class="form" id="lf">
+    <input name="name" placeholder="Name" required>
+    <input name="company" placeholder="Company" required>
+    <input name="email" type="email" placeholder="Work e-mail" required>
+    <select name="role"><option value="">Company type</option><option>PSP / acquirer</option><option>ISO / agent</option><option>Merchant</option><option>Consultancy</option><option>Other</option></select>
+    <select name="volume" class="full"><option value="">New merchants per month</option><option>1–10</option><option>10–50</option><option>50–200</option><option>200+</option></select>
+    <textarea name="message" placeholder="Merchant websites for the pilot, or anything you'd like us to know"></textarea>
+    <button class="btn acc full" type="submit">Request a free pilot</button>
+    <div class="ok-msg" id="lok">Thank you. We'll get back to you within one business day.</div>
+    <div class="err full" id="lerr"></div>
+  </form>
+</div></section>
+
+<section id="faq"><div class="wrap faq">
+  <h2>Questions</h2>
+  <div class="qs">
+    <details><summary>How accurate is it?</summary><p>Every finding includes evidence: the page, the quote and the rule it breaks. When something can't be checked automatically, for example a checkout behind a captcha, the report marks it "manual check needed" instead of guessing.</p></details>
+    <details><summary>Do you make real payments?</summary><p>No. Test cards are entered only on payment pages in test or sandbox mode. On a live checkout we never enter a card. We still check everything up to the card form: gateway iframe or own form, merchant country, terms acceptance and price disclosure. The report says test payments were not performed.</p></details>
+    <details><summary>Is the pre-scan an ASV scan?</summary><p>No. An official ASV scan under PCI DSS requirement 11.3.2 can only be performed by a PCI SSC Approved Scanning Vendor. We pre-scan the site's web ports without intrusive tests and score each finding the way an ASV does, so the merchant can fix problems first. We also tell you which ASV report and AOC to request.</p></details>
+    <details><summary>Which rules and countries are covered?</summary><p>Visa Core Rules and Mastercard Transaction Processing Rules for merchant websites, subscription and free-trial rules, PSD2 / UK SCA, PCI DSS v4, and consumer law for the UK, Cyprus, Estonia and Hungary. More jurisdictions on request.</p></details>
+    <details><summary>What happens to the data?</summary><p>We only analyse what is publicly visible on the merchant's website. No cardholder data is processed. Reports are private, shared only with the client who ordered them and deleted on request. We sign a DPA and NDA where needed.</p></details>
+    <details><summary>Can we integrate it into our onboarding?</summary><p>Yes. Start with links here or in our Telegram bot. Enterprise clients get an API and white-label reports.</p></details>
+  </div>
+</div></section>
+
+<div class="final"><div class="wrap">
+  <div><h2>See what your next merchant's website is hiding.</h2><p>A free audit and PCI pre-scan for any merchant.</p></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#try">Get a free audit</a><a class="btn line" href="https://t.me/merchantaudit_bot" target="_blank" rel="noopener">Telegram bot</a></div>
+</div></div>
+<footer><div class="wrap">
+  <div><a class="logo" href="#">preboard<em>it</em><i></i></a><div style="margin-top:10px">Pre-boarding risk checks for PSPs, acquirers and ISOs.</div></div>
+  <div class="fcol"><a href="mailto:info@preboardit.com">info@preboardit.com</a><a href="https://t.me/pboardit" target="_blank" rel="noopener">Telegram @pboardit</a><span>© 2026 Preboardit · Made by <a href="https://aleksandrssuslovs.life" target="_blank" rel="noopener">AS Life</a></span></div>
+</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+(function(){
+  const sites=["demo-shop.preboardit.com","merchant.example","subscriptions.example","skins-market.example"];
+  const items=[...document.querySelectorAll("#cl li")], rf=$("rf"), sc=$("sc"), tm=$("tm");
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  let k=0;
+  async function loop(){
+    while(true){
+      $("cu").textContent=sites[k++%sites.length];
+      items.forEach(i=>{i.className="";i.querySelector(".r").textContent=""});
+      rf.classList.remove("on"); sc.textContent="—";
+      const t0=Date.now(); const ti=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000*12);tm.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")},120);
+      for(const i of items){
+        i.className="on go"; await sleep(reduce?40:850);
+        i.className="on "+(i.dataset.fail?"fail":"ok");
+        const r=i.querySelector(".r"); r.textContent=i.dataset.r; r.className="r "+i.dataset.c;
+        await sleep(reduce?20:150);
+      }
+      clearInterval(ti); rf.classList.add("on"); sc.textContent="89%";
+      await sleep(reduce?600000:4500);
+    }
+  }
+  loop();
+})();
+
+const FORM_TO="https://formsubmit.co/ajax/info@preboardit.com";
+function showErr(id,msg){const e=$(id);e.textContent=msg;e.style.display=msg?"block":"none"}
+async function sendForm(data){
+  const r=await fetch(FORM_TO,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)});
+  if(!r.ok)throw new Error("send failed");
+}
+$("f").onsubmit=async e=>{
+  e.preventDefault(); showErr("err","");
+  const url=$("url").value.trim(), email=$("email").value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showErr("err","Please enter a valid work e-mail.");return}
+  if(!/\.[a-z]{2,}/i.test(url)){showErr("err","Please enter a valid website address, e.g. shop.co.uk");return}
+  $("go").disabled=true;$("go").textContent="Sending…";
+  try{
+    await sendForm({_subject:"New audit request: "+url,_template:"table",_captcha:"false",type:"Audit request",website:url,email:email});
+    $("f").style.display="none";document.querySelector("#try .row2").style.display="none";$("hok").style.display="block";
+  }catch(x){showErr("err","Couldn't send the request. Please e-mail info@preboardit.com or use the Telegram bot.")}
+  finally{$("go").disabled=false;$("go").textContent="Get a free audit"}
+};
+$("lf").onsubmit=async e=>{
+  e.preventDefault();showErr("lerr","");
+  const data=Object.fromEntries(new FormData(e.target).entries());
+  try{
+    await sendForm(Object.assign({_subject:"Pilot request: "+(data.company||""),_template:"table",_captcha:"false",type:"Pilot request"},data));
+    e.target.querySelectorAll("input,select,textarea,button").forEach(x=>x.style.display="none");$("lok").style.display="block";
+  }catch(x){showErr("lerr","Couldn't send. Please e-mail info@preboardit.com.")}
+};
+</script>
+</body>
+</html>

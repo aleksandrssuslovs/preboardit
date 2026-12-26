@@ -16,10 +16,13 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Manrope:wght@800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Merchant onboarding guides", "url": "https://preboardit.com/guides/"}]</script>
-<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:"DM Sans",system-ui,sans-serif;color:#0f172a;background:#fff;line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+<style>@font-face{font-family:"DM Sans";font-style:normal;font-display:swap;font-weight:400 700;src:url(/fonts/dm-sans.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/manrope-800.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/jbmono-400.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/jbmono-500.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:"DM Sans",system-ui,sans-serif;color:#0f172a;background:#fff;line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
 a{color:#2563eb}.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 nav{position:sticky;top:0;z-index:50;background:#0B1220;padding-top:env(safe-area-inset-top);border-bottom:1px solid rgba(255,255,255,.06)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
@@ -48,6 +51,6 @@ footer{background:#0B1220;color:#94a3b8;font-size:14px;padding:30px 0;margin-top
 <div class="cta"><h2>Check a merchant's website in 5 minutes</h2><p>Paste a link and Preboardit checks the legal pages, Visa &amp; Mastercard website rules, checkout with test payments and the web ports, then returns a PDF with evidence and a fix for every finding.</p><a class="btn" href="/#pilot">Get a free audit</a> &nbsp; <a href="/sample-report.pdf" style="color:#93c5fd">See a sample report →</a></div>
 <p class="note">This guide is a practical summary based on experience in merchant onboarding. It is not legal advice and does not replace the official Visa Core Rules, Mastercard Rules, PCI DSS or your acquirer's requirements, which change over time. Always confirm with your acquirer.</p>
 </article>
-<footer><div class="wrap"><div><a class="logo" href="/">preboard<em>it</em><i></i></a><br>Merchant website audits for PSPs, acquirers and ISOs · <a href="mailto:info@preboardit.com">info@preboardit.com</a></div><div>© 2026 Preboardit · <a href="/guides/">Guides</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="#" onclick="pbCookieSettings();return false">Cookies</a><br>Made by <a href="https://aleksandrssuslovs.life" target="_blank" rel="noopener">AS Life</a></div></div></footer>
+<footer><div class="wrap"><div><a class="logo" href="/">preboard<em>it</em><i></i></a><br>Merchant website audits for PSPs, acquirers and ISOs · <a href="mailto:info@preboardit.com">info@preboardit.com</a></div><div>© 2026 Preboardit · <a href="/how-it-works/">How it works</a> · <a href="/check/">Free check</a> · <a href="/industries/">Industries</a> · <a href="/pricing/">Pricing</a> · <a href="/guides/">Guides</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="#" onclick="pbCookieSettings();return false">Cookies</a><br>Made by <a href="https://aleksandrssuslovs.life" target="_blank" rel="noopener">AS Life</a></div></div></footer>
 </body>
 </html>
