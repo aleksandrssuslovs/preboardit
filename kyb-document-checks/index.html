@@ -5,11 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1220">
-<title>KYB Document Checks for Merchant Onboarding (Early Access) | Preboardit</title>
-<meta name="description" content="Coming soon: automated KYB document checks for PSPs and acquirers. Compare merchant company documents with public registries and the website, and flag every mismatch.">
+<title>KYB Document Check for Merchant Onboarding | Preboardit</title>
+<meta name="description" content="Check a merchant&#x27;s company documents against Companies House, the Latvian and Estonian registers and GLEIF. Name, number, address, directors, UBOs, dates and missing documents in one PDF.">
 <link rel="canonical" href="https://preboardit.com/kyb-document-checks/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://preboardit.com/kyb-document-checks/"><meta property="og:site_name" content="Preboardit">
-<meta property="og:title" content="KYB document checks"><meta property="og:description" content="Coming soon: automated KYB document checks for PSPs and acquirers. Compare merchant company documents with public registries and the website, and flag every mismatch."><meta property="og:image" content="https://preboardit.com/img/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:title" content="KYB document check"><meta property="og:description" content="Check a merchant&#x27;s company documents against Companies House, the Latvian and Estonian registers and GLEIF. Name, number, address, directors, UBOs, dates and missing documents in one PDF."><meta property="og:image" content="https://preboardit.com/img/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "KYB document checks", "url": "https://preboardit.com/kyb-document-checks/", "description": "Coming soon: automated KYB document checks for PSPs and acquirers. Compare merchant company documents with public registries and the website, and flag every mismatch.", "dateModified": "2026-12-26", "isPartOf": {"@id": "https://preboardit.com/#website"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Preboardit", "item": "https://preboardit.com/"}, {"@type": "ListItem", "position": 2, "name": "KYB document checks", "item": "https://preboardit.com/kyb-document-checks/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "KYB document check", "url": "https://preboardit.com/kyb-document-checks/", "description": "Check a merchant's company documents against Companies House, the Latvian and Estonian registers and GLEIF. Name, number, address, directors, UBOs, dates and missing documents in one PDF.", "dateModified": "2026-12-26", "isPartOf": {"@id": "https://preboardit.com/#website"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Preboardit", "item": "https://preboardit.com/"}, {"@type": "ListItem", "position": 2, "name": "KYB document check", "item": "https://preboardit.com/kyb-document-checks/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which countries are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Full checks against the national register for the United Kingdom (Companies House), Latvia (Register of Enterprises) and Estonia (e-Business Register). For other countries the company is checked in the GLEIF LEI register, which covers companies that have an LEI; directors and owners are then compared between the documents only."}}, {"@type": "Question", "name": "Do you check passports or ID documents?", "acceptedAnswer": {"@type": "Answer", "text": "No. The check covers company documents only. Identity verification of individuals, sanctions, PEP and adverse media screening stay with your existing providers."}}, {"@type": "Question", "name": "Is document authenticity verified?", "acceptedAnswer": {"@type": "Answer", "text": "No. Documents are compared by their content with the register and the website. Signatures, seals and forgery detection are out of scope."}}, {"@type": "Question", "name": "What happens to the documents?", "acceptedAnswer": {"@type": "Answer", "text": "They are processed in a private chat with the Preboardit bot to build the report and deleted right after it is generated. They are never sent through this website."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Usually under a minute after the last document is uploaded. Scanned documents take a few seconds longer because the text is recognised first."}}]}]</script>
 <style>@font-face{font-family:"DM Sans";font-style:normal;font-display:swap;font-weight:400 700;src:url(/fonts/dm-sans.woff2) format("woff2")}
 @font-face{font-family:"Manrope";font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/manrope-800.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/jbmono-400.woff2) format("woff2")}
@@ -62,40 +62,165 @@ footer{background:#0B1220;color:#94a3b8;font-size:14px;padding:30px 0;margin-top
 #fix li{margin:8px 0;color:#e2e8f0}#fix b{color:#fff}
 .pill{display:inline-block;font:700 12px "DM Sans";padding:3px 9px;border-radius:99px;margin-right:6px}.pill.r{background:#fee2e2;color:#991b1b}.pill.a{background:#fef3c7;color:#92400e}
 @media(max-width:560px){.grid2,.wl form{grid-template-columns:1fr}.steps>li{padding-left:48px}}
+
+
+.kyb{border:1px solid #e2e8f0;border-radius:20px;padding:26px;margin:8px 0 34px;box-shadow:0 24px 60px rgba(15,23,42,.08);background:#fff}
+.kyb .steps3{display:flex;gap:8px;margin:0 0 20px}.kyb .steps3 span{flex:1;height:5px;border-radius:9px;background:#e2e8f0;transition:background .3s}
+.kyb .steps3 span.on{background:#2563eb}
+.kyb label.l{display:block;font-weight:700;font-size:15px;margin:18px 0 8px}.kyb label.l small{font-weight:400;color:#64748b}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.seg button{font:inherit;font-size:15px;border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:12px 8px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:3px;color:#0f172a;transition:border-color .15s,background .15s}
+.seg button b{font-size:22px;line-height:1}.seg button:hover{border-color:#93c5fd}
+.seg button[aria-pressed=true]{border-color:#2563eb;background:#eff6ff;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.fld{position:relative}.fld input,.fld select{font:inherit;font-size:16px;width:100%;padding:13px 44px 13px 14px;border:1.5px solid #cbd5e1;
+  border-radius:12px;background:#fff;color:#0f172a;outline:none;transition:border-color .15s,box-shadow .15s}
+.fld input:focus,.fld select:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+.fld .ic{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:18px;opacity:0;transition:opacity .2s}
+.fld.ok input{border-color:#16a34a}.fld.ok .ic.g{opacity:1}.fld.bad input{border-color:#dc2626}.fld.bad .ic.r{opacity:1}
+.hint{font-size:13.5px;color:#64748b;margin-top:6px;min-height:19px}.fld.bad+.hint{color:#b91c1c}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.docs label{display:flex;gap:10px;align-items:flex-start;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;font-size:14.5px;cursor:pointer}
+.docs input{margin-top:3px;accent-color:#2563eb;width:16px;height:16px;flex:none}
+.go{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.go .btn{font-size:16px;padding:14px 22px;border:0;cursor:pointer}.go .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.go .alt{background:none;border:0;color:#2563eb;font:inherit;font-size:15px;cursor:pointer;text-decoration:underline}
+.priv{display:flex;gap:10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px 14px;font-size:14px;color:#14532d;margin-top:18px}
+.mailf{display:none;margin-top:16px}.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mg input{font:inherit;font-size:15px;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;width:100%}@media(max-width:640px){.mg{grid-template-columns:1fr}}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 24px}
+.flow div{border:1px solid #e2e8f0;border-radius:14px;padding:14px}.flow b{display:block;font:800 13px Manrope,system-ui;color:#2563eb;letter-spacing:1px}
+.flow span{font-size:14.5px}
+.rep{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:start;margin:10px 0 20px}
+.rep img{width:100%;height:auto;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 16px 40px rgba(15,23,42,.12)}
+@media(max-width:640px){.seg{grid-template-columns:1fr 1fr}.docs,.flow{grid-template-columns:1fr 1fr}.rep{grid-template-columns:1fr}.rep img{max-width:300px}.kyb{padding:18px}}
+
 </style>
 </head>
 <body>
 <nav><div class="wrap"><a class="logo" href="/" aria-label="Preboardit home">preboard<em>it</em><i></i></a><a class="btn" href="/#pilot">Free audit</a></div></nav>
-<header class="hero"><div class="wrap"><div class="kick">Roadmap · KYB</div><h1>KYB document checks</h1><p>Compare a merchant's company documents with the registry and the website, and see every mismatch in one report.</p></div></header>
+<header class="hero"><div class="wrap"><div class="kick">KYB document check · Beta</div><h1>KYB document check</h1><p>Compare the merchant's company documents with the official register and the website, and get every mismatch in one report with a request list for the merchant.</p></div></header>
 <article>
-<p><span class="soon">Coming soon · early access</span></p>
-<div class="tldr"><b>The next step after the website audit:</b> check the merchant's company documents against public registries and against what the website says, and flag every mismatch before an analyst opens the file.</div>
-<h2>The problem</h2>
-<p>KYB is where onboarding slows down most. Analysts compare a certificate of incorporation, a register extract, a shareholder list and a proof of address with each other, with the registry and with the website, line by line. Mismatches are easy to miss and every miss is a compliance risk.</p>
-<h2>What it will check</h2>
+
+<div class="kyb" id="start">
+  <div class="steps3" aria-hidden="true"><span class="on" id="s1"></span><span id="s2"></span><span id="s3"></span></div>
+  <label class="l" id="lc">1 · Where is the company registered?</label>
+  <div class="seg" role="group" aria-labelledby="lc">
+    <button type="button" data-c="GB" aria-pressed="false"><b>🇬🇧</b>United Kingdom</button>
+    <button type="button" data-c="LV" aria-pressed="false"><b>🇱🇻</b>Latvia</button>
+    <button type="button" data-c="EE" aria-pressed="false"><b>🇪🇪</b>Estonia</button>
+    <button type="button" data-c="XX" aria-pressed="false"><b>🌍</b>Other</button>
+  </div>
+  <div class="fld" id="otherw" style="display:none;margin-top:10px">
+    <select id="other" aria-label="Country of registration">
+      <option value="">Choose the country…</option>
+      <option value="CY">Cyprus</option><option value="LT">Lithuania</option><option value="DE">Germany</option>
+      <option value="IE">Ireland</option><option value="MT">Malta</option><option value="NL">Netherlands</option>
+      <option value="PL">Poland</option><option value="FR">France</option><option value="ES">Spain</option>
+      <option value="BG">Bulgaria</option><option value="CZ">Czechia</option><option value="US">United States</option>
+      <option value="AE">United Arab Emirates</option><option value="HK">Hong Kong</option><option value="SG">Singapore</option>
+    </select></div>
+
+  <label class="l" for="num">2 · Company number</label>
+  <div class="fld" id="numw"><input id="num" inputmode="text" autocomplete="off" placeholder="Choose the country first" disabled>
+    <span class="ic g">✅</span><span class="ic r">⚠️</span></div>
+  <div class="hint" id="numh"></div>
+
+  <label class="l" for="site">3 · Merchant website <small>(optional)</small></label>
+  <div class="fld" id="sitew"><input id="site" inputmode="url" autocomplete="off" placeholder="shop.co.uk">
+    <span class="ic g">✅</span><span class="ic r">⚠️</span></div>
+  <div class="hint" id="siteh">We check that the site shows the same company name and number.</div>
+
+  <label class="l">Prepare these documents <small>(you upload them in the next step)</small></label>
+  <div class="docs" id="docs"></div>
+
+  <div class="go">
+    <a class="btn" id="tg" href="https://t.me/merchantaudit_bot?start=kyb" aria-disabled="true" target="_blank" rel="noopener">Continue in Telegram →</a>
+    <button class="alt" type="button" id="nomail">No Telegram? Request by e-mail</button>
+  </div>
+  <div class="hint" id="goh">Choose the country and enter a valid company number to continue.</div>
+  <div class="priv"><span>🔒</span><span>Documents are never sent through this website. You upload them in a private chat with the
+  Preboardit bot; they are processed for the report and deleted right after it is generated.</span></div>
+
+  <div class="mailf" id="mailf">
+    <form data-pb="KYB check request (e-mail)" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:18px">
+      <p style="margin:0 0 10px">Leave your details and we'll send you a private upload link.</p>
+      <div class="mg"><input name="name" placeholder="Name" required aria-label="Name"><input name="email" type="email" placeholder="Work e-mail" required aria-label="Work e-mail"></div>
+      <input type="hidden" name="kyb_company" id="kc"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <button class="btn" type="submit" style="margin-top:10px;border:0;cursor:pointer">Send request</button>
+      <div class="okm" style="margin-top:8px">Thank you, we'll be in touch within one business day.</div><div class="errm"></div>
+    </form>
+  </div>
+</div>
+<script>
+(function(){
+  const RULES={GB:{re:/^((SC|NI|OC|SO|NC|R0|FC|LP|SL|SE|IP|RC|ZC)\d{6}|\d{1,8})$/,ph:"e.g. 09990011 or SC123456",
+      hint:"8 characters, shown on the certificate of incorporation. Checked in Companies House.",norm:v=>/^\d+$/.test(v)?v.padStart(8,"0"):v},
+    LV:{re:/^[45]\d{10}$/,ph:"e.g. 40003229495",hint:"11 digits (reģistrācijas numurs). Checked in the Latvian Register of Enterprises."},
+    EE:{re:/^\d{8}$/,ph:"e.g. 14000001",hint:"8 digits (registrikood). Checked in the Estonian e-Business Register."},
+    XX:{re:/^[A-Z0-9\/]{3,30}$/,ph:"as on the registration certificate",hint:"Checked in the GLEIF LEI register. Directors and owners are compared with your documents only."}};
+  const DOCS={GB:["Certificate of incorporation","Articles of association","Shareholder / PSC register","Proof of business address","Bank statement or bank letter"],
+    LV:["Register extract (izziņa), last 3 months","Articles of association (statūti)","Shareholder list and UBO declaration","Proof of business address","Bank statement or bank letter"],
+    EE:["Register extract (registrikaart), last 3 months","Articles of association (põhikiri)","Shareholder list and UBO declaration","Proof of business address","Bank statement or bank letter"],
+    XX:["Certificate of incorporation","Recent register extract","Articles of association","Shareholder register and UBO declaration","Proof of business address","Bank statement or bank letter"]};
+  let c="",cc="";const $=id=>document.getElementById(id);
+  const num=$("num"),site=$("site"),tg=$("tg");
+  function docs(){ $("docs").innerHTML=(DOCS[c]||[]).map(d=>'<label><input type="checkbox"><span>'+d+'</span></label>').join(""); }
+  function clean(v){return v.toUpperCase().replace(/[\s.\-]/g,"")}
+  function host(v){v=v.trim().toLowerCase().replace(/^https?:\/\//,"").replace(/\/.*$/,"");return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(v)?v:""}
+  function b64(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+  function upd(){
+    const r=RULES[c]; let nOk=false, n=clean(num.value);
+    if(r && n){ nOk=r.re.test(n); $("numw").className="fld "+(nOk?"ok":"bad"); $("numh").textContent=nOk?r.hint:"Expected: "+r.ph.replace("e.g. ","like ")+"."; }
+    else{ $("numw").className="fld"; $("numh").textContent=r?r.hint:""; }
+    const sv=site.value.trim(), h=host(sv);
+    $("sitew").className="fld"+(sv?(h?" ok":" bad"):""); $("siteh").textContent=sv&&!h?"Enter a domain like shop.co.uk":"We check that the site shows the same company name and number.";
+    const country = c==="XX"?cc:c, ready = !!country && nOk && (!sv||h);
+    $("s2").className=c?"on":""; $("s3").className=ready?"on":"";
+    const val = r&&r.norm&&nOk? r.norm(n): n;
+    let pl="kyb-"+b64([country==="GB"?"UK":country,val,h].join("|"));
+    if(pl.length>64) pl="kyb-"+b64([country==="GB"?"UK":country,val,""].join("|"));  /* Telegram start param limit */
+    tg.href="https://t.me/merchantaudit_bot?start="+(ready?pl:"kyb");
+    tg.setAttribute("aria-disabled",ready?"false":"true");
+    $("goh").textContent=ready?"Opens the Preboardit bot with these details filled in. Then upload the documents.":"Choose the country and enter a valid company number to continue.";
+    $("kc").value=(country||"")+" "+val+(h?" "+h:"");
+  }
+  document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+    c=b.dataset.c; $("otherw").style.display=c==="XX"?"block":"none";
+    num.disabled=false; num.placeholder=RULES[c].ph; docs(); upd(); if(c!=="XX") num.focus();
+  });
+  $("other").onchange=e=>{cc=e.target.value;upd();num.focus()};
+  num.oninput=upd; site.oninput=upd;
+  tg.onclick=()=>{ if(window.gtag) gtag("event","kyb_start",{country:c}); };
+  $("nomail").onclick=()=>{const m=$("mailf");m.style.display=m.style.display==="block"?"none":"block"};
+})();
+</script>
+
+<h2>How it works</h2>
+<div class="flow"><div><b>01</b><span>Choose the country and enter the company number</span></div>
+<div><b>02</b><span>The bot finds the company in the register and asks you to confirm</span></div>
+<div><b>03</b><span>Upload the documents; each one is recognised automatically</span></div>
+<div><b>04</b><span>Get the PDF and a ready request list for the merchant</span></div></div>
+
+<h2>What is checked</h2>
 <ul class="check">
-<li>Company name, registration number and address: documents vs registry vs website</li>
-<li>Directors and shareholders listed in the documents vs the registry extract</li>
-<li>Document dates: how recent the extract and proof of address are, against your policy</li>
-<li>Business activity in the documents vs what the website actually sells</li>
-<li>Missing documents for the jurisdiction and company type</li>
-<li>A single PDF with every mismatch, the source of each value and what to request from the merchant</li>
+<li>Company name and number in every document, against the register</li>
+<li>Registered address against the proof of address, bank and register documents</li>
+<li>Directors and shareholders / UBOs: people in the register missing from the documents, and people in the documents missing from the register</li>
+<li>Company status: active, dissolved or in liquidation</li>
+<li>Document dates: register extracts and proof of address older than 3 months</li>
+<li>Missing documents for the jurisdiction</li>
+<li>The merchant's website: same legal name and company number</li>
 </ul>
-<h2>What it won't do</h2>
-<p>It won't make the KYB decision, replace sanctions and PEP screening, or verify identity documents of individuals. It prepares the file so your analyst reviews mismatches instead of retyping data.</p>
-<h2>Available today</h2>
-<p>The website audit already checks the company details shown on the site against public registries. <a href="/how-it-works/">See how the audit works</a>.</p>
-<div class="wl" id="early"><h2>Get early access</h2><p>We're building this with a small group of PSPs and acquirers. Tell us which jurisdictions and documents matter most to you.</p>
-<form data-pb="Early access: KYB document checks">
-<input name="name" placeholder="Name" required><input name="company" placeholder="Company" required>
-<input name="email" type="email" placeholder="Work e-mail" required class="full">
-<select name="jurisdictions" class="full" aria-label="Main merchant jurisdictions"><option value="">Main merchant jurisdictions</option><option>UK</option><option>EU</option><option>UK + EU</option><option>Other / global</option></select>
-<textarea name="message" rows="3" placeholder="What would you like it to check? (optional)"></textarea>
-<input type="text" name="_honey" style="display:none">
-<button class="btn full" type="submit">Join early access</button>
-<div class="full" style="font-size:13px;color:#64748b">By submitting you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</div>
-<div class="okm full">Thank you, we'll be in touch within one business day.</div><div class="errm full"></div>
-</form></div>
+
+<h2>What you get</h2>
+<div class="rep"><a href="/sample-kyb-report.pdf"><img src="/img/p-kyb.jpg" alt="Sample KYB document check report: verdict, at-a-glance table and document checklist" width="760" height="1074" loading="lazy"></a>
+<div><p>A PDF in the same format as the website audit: a verdict, an at-a-glance table, a document checklist, every mismatch with its source, and a request list written to the merchant, ready to copy into your e-mail.</p>
+<p><a href="/sample-kyb-report.pdf">Open the sample KYB report</a> (fictional company and test documents).</p>
+<p>Combine it with the <a href="/how-it-works/">website audit</a> for a complete pre-onboarding file.</p></div></div>
+<h2>FAQ</h2><h3>Which countries are supported?</h3><p>Full checks against the national register for the United Kingdom (Companies House), Latvia (Register of Enterprises) and Estonia (e-Business Register). For other countries the company is checked in the GLEIF LEI register, which covers companies that have an LEI; directors and owners are then compared between the documents only.</p><h3>Do you check passports or ID documents?</h3><p>No. The check covers company documents only. Identity verification of individuals, sanctions, PEP and adverse media screening stay with your existing providers.</p><h3>Is document authenticity verified?</h3><p>No. Documents are compared by their content with the register and the website. Signatures, seals and forgery detection are out of scope.</p><h3>What happens to the documents?</h3><p>They are processed in a private chat with the Preboardit bot to build the report and deleted right after it is generated. They are never sent through this website.</p><h3>How long does it take?</h3><p>Usually under a minute after the last document is uploaded. Scanned documents take a few seconds longer because the text is recognised first.</p>
+<p class="note">A practical summary based on merchant onboarding experience, not legal advice. Card scheme rules, registration programs and licensing requirements change and differ by acquirer and country. Always confirm the current requirements with your acquirer.</p>
+
 </article>
 <footer><div class="wrap"><div><a class="logo" href="/">preboard<em>it</em><i></i></a><br>Merchant website audits for PSPs, acquirers and ISOs · <a href="mailto:info@preboardit.com">info@preboardit.com</a></div><div>© 2026 Preboardit · <a href="/how-it-works/">How it works</a> · <a href="/check/">Free check</a> · <a href="/industries/">Industries</a> · <a href="/pricing/">Pricing</a> · <a href="/guides/">Guides</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="#" onclick="pbCookieSettings();return false">Cookies</a><br>Made by <a href="https://aleksandrssuslovs.life" target="_blank" rel="noopener">AS Life</a></div></div></footer>
 <script>
