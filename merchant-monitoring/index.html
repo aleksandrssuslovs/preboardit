@@ -5,11 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1220">
-<title>Ongoing Merchant Website Monitoring (Early Access) | Preboardit</title>
-<meta name="description" content="Coming soon: ongoing website monitoring for PSP and acquirer portfolios. Scheduled re-checks of merchant websites with alerts on new products, removed policies and checkout changes.">
+<title>Ongoing Merchant Website Monitoring (Beta) | Preboardit</title>
+<meta name="description" content="Ongoing website monitoring for PSP and acquirer portfolios. Scheduled re-checks of merchant websites with alerts on new products, removed policies and checkout changes.">
 <link rel="canonical" href="https://preboardit.com/merchant-monitoring/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://preboardit.com/merchant-monitoring/"><meta property="og:site_name" content="Preboardit">
-<meta property="og:title" content="Ongoing merchant monitoring"><meta property="og:description" content="Coming soon: ongoing website monitoring for PSP and acquirer portfolios. Scheduled re-checks of merchant websites with alerts on new products, removed policies and checkout changes."><meta property="og:image" content="https://preboardit.com/img/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:title" content="Ongoing merchant monitoring"><meta property="og:description" content="Ongoing website monitoring for PSP and acquirer portfolios. Scheduled re-checks of merchant websites with alerts on new products, removed policies and checkout changes."><meta property="og:image" content="https://preboardit.com/img/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Ongoing merchant monitoring", "url": "https://preboardit.com/merchant-monitoring/", "description": "Coming soon: ongoing website monitoring for PSP and acquirer portfolios. Scheduled re-checks of merchant websites with alerts on new products, removed policies and checkout changes.", "dateModified": "2026-12-26", "isPartOf": {"@id": "https://preboardit.com/#website"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Preboardit", "item": "https://preboardit.com/"}, {"@type": "ListItem", "position": 2, "name": "Ongoing merchant monitoring", "item": "https://preboardit.com/merchant-monitoring/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Ongoing merchant monitoring", "url": "https://preboardit.com/merchant-monitoring/", "description": "Ongoing website monitoring for PSP and acquirer portfolios. Scheduled re-checks of merchant websites with alerts on new products, removed policies and checkout changes.", "dateModified": "2026-12-26", "isPartOf": {"@id": "https://preboardit.com/#website"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Preboardit", "item": "https://preboardit.com/"}, {"@type": "ListItem", "position": 2, "name": "Ongoing merchant monitoring", "item": "https://preboardit.com/merchant-monitoring/"}]}]</script>
 <style>@font-face{font-family:"DM Sans";font-style:normal;font-display:swap;font-weight:400 700;src:url(/fonts/dm-sans.woff2) format("woff2")}
 @font-face{font-family:"Manrope";font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/manrope-800.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/jbmono-400.woff2) format("woff2")}
@@ -66,36 +66,36 @@ footer{background:#0B1220;color:#94a3b8;font-size:14px;padding:30px 0;margin-top
 </head>
 <body>
 <nav><div class="wrap"><a class="logo" href="/" aria-label="Preboardit home">preboard<em>it</em><i></i></a><a class="btn" href="/#pilot">Free audit</a></div></nav>
-<header class="hero"><div class="wrap"><div class="kick">Roadmap · Monitoring</div><h1>Ongoing merchant monitoring</h1><p>Scheduled re-checks of your merchants' websites, with an alert when something that matters changes.</p></div></header>
+<header class="hero"><div class="wrap"><div class="kick">Monitoring · Beta</div><h1>Ongoing merchant monitoring</h1><p>Scheduled re-checks of your merchants' websites, with an alert when something that matters changes.</p></div></header>
 <article>
-<p><span class="soon">Coming soon · early access</span></p>
+<p><span class="soon">Beta · available to clients</span></p>
 <div class="tldr"><b>Onboarding checks a website once. Merchants change it every week.</b> Ongoing monitoring re-checks your merchants' websites on a schedule and alerts you when something that matters changes.</div>
 <h2>Why it matters</h2>
 <p>A merchant approved for one business can start selling something else months later: new products, a new domain, a removed refund policy, a changed checkout. Acquirers are expected to monitor their portfolio, and changes like these are how transaction laundering and scheme violations start. Read more in <a href="/guides/ongoing-merchant-monitoring/">our guide to ongoing merchant monitoring</a>.</p>
-<h2>What it will watch</h2>
+<h2>What it watches</h2>
 <ul class="check">
-<li>New products or categories, especially high-risk or prohibited ones</li>
-<li>Legal pages removed or changed: refund, terms, privacy, company details</li>
-<li>Checkout changes: new payment page, gateway, currency or merchant country</li>
-<li>Domain, redirect and certificate changes; the site going offline</li>
-<li>Card scheme rule results that move from PASS to FAIL</li>
-<li>Alerts by e-mail or Telegram, with before/after evidence, and a monthly portfolio summary</li>
+<li>New high-risk or prohibited product categories appearing on the site</li>
+<li>Legal pages removed, broken or rewritten: terms, refund, privacy, delivery, contact, with the changed sentences</li>
+<li>The company number disappearing from the website</li>
+<li>Redirects to another domain, the site going offline or returning errors</li>
+<li>HTTPS certificate problems and certificates about to expire</li>
+<li>Major changes to the home page content and title</li>
+<li>Alerts in Telegram with before / after; daily or weekly checks per merchant</li>
 </ul>
-<h2>Available today</h2>
-<p>You can re-run a full audit on any existing merchant at any time to compare against the onboarding report. <a href="/pricing/">See pricing</a>.</p>
-<div class="wl" id="early"><h2>Get early access</h2><p>Tell us roughly how many merchants you'd monitor and how often, and we'll set up the first portfolio with you.</p>
+<h2>How to use it</h2><p>Clients add merchants in the Preboardit Telegram bot: <code>/monitor add shop.com</code> for weekly checks, or add <code>daily</code>. The first run saves a baseline; after that you get an alert only when something changes, with the before and after. <code>/monitor list</code> shows all merchants and their last check. Snapshots are light reads of the public pages: no forms, no payments.</p><p>For a full re-check of a merchant, re-run the <a href="/how-it-works/">website audit</a> at any time.</p>
+<div class="wl" id="early"><h2>Get access</h2><p>Tell us roughly how many merchants you'd monitor and how often, and we'll set up the first portfolio with you.</p>
 <form data-pb="Early access: merchant monitoring">
 <input name="name" placeholder="Name" required><input name="company" placeholder="Company" required>
 <input name="email" type="email" placeholder="Work e-mail" required class="full">
 <select name="portfolio" class="full" aria-label="Merchants to monitor"><option value="">Merchants to monitor</option><option>Under 50</option><option>50–200</option><option>200–1,000</option><option>1,000+</option></select>
 <textarea name="message" rows="3" placeholder="What would you like it to check? (optional)"></textarea>
 <input type="text" name="_honey" style="display:none">
-<button class="btn full" type="submit">Join early access</button>
+<button class="btn full" type="submit">Request access</button>
 <div class="full" style="font-size:13px;color:#64748b">By submitting you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</div>
 <div class="okm full">Thank you, we'll be in touch within one business day.</div><div class="errm full"></div>
 </form></div>
 </article>
-<footer><div class="wrap"><div><a class="logo" href="/">preboard<em>it</em><i></i></a><br>Merchant website audits for PSPs, acquirers and ISOs · <a href="mailto:info@preboardit.com">info@preboardit.com</a></div><div>© 2026 Preboardit · <a href="/how-it-works/">How it works</a> · <a href="/check/">Free check</a> · <a href="/industries/">Industries</a> · <a href="/pricing/">Pricing</a> · <a href="/guides/">Guides</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="#" onclick="pbCookieSettings();return false">Cookies</a><br>Made by <a href="https://aleksandrssuslovs.life" target="_blank" rel="noopener">AS Life</a></div></div></footer>
+<footer><div class="wrap"><div><a class="logo" href="/">preboard<em>it</em><i></i></a><br>Merchant website audits for PSPs, acquirers and ISOs · <a href="mailto:info@preboardit.com">info@preboardit.com</a></div><div>© 2026 Preboardit · <a href="/how-it-works/">How it works</a> · <a href="/check/">Free check</a> · <a href="/industries/">Industries</a> · <a href="/pricing/">Pricing</a> · <a href="/guides/">Guides</a> · <a href="/security/">Security</a> · <a href="/dpa/">DPA</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="#" onclick="pbCookieSettings();return false">Cookies</a><br>Made by <a href="https://aleksandrssuslovs.life" target="_blank" rel="noopener">AS Life</a></div></div></footer>
 <script>
 const FORM_TO="https://formsubmit.co/ajax/9cf4771af976f0ab4de8e80e0cdbfd9a";
 async function pbSend(form,extra){

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/js/consent.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1220">
+<title>Security & Data Processing | Preboardit</title>
+<meta name="description" content="How Preboardit handles merchant data: where audits and KYB checks run, retention, automatic deletion of documents, sub-processors and how we test merchant websites.">
+<link rel="canonical" href="https://preboardit.com/security/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://preboardit.com/security/"><meta property="og:site_name" content="Preboardit">
+<meta property="og:title" content="Security &amp; data processing"><meta property="og:description" content="How Preboardit handles merchant data: where audits and KYB checks run, retention, automatic deletion of documents, sub-processors and how we test merchant websites."><meta property="og:image" content="https://preboardit.com/img/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Security & data processing", "url": "https://preboardit.com/security/", "description": "How Preboardit handles merchant data: where audits and KYB checks run, retention, automatic deletion of documents, sub-processors and how we test merchant websites.", "dateModified": "2026-12-26", "isPartOf": {"@id": "https://preboardit.com/#website"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Preboardit", "item": "https://preboardit.com/"}, {"@type": "ListItem", "position": 2, "name": "Security & data processing", "item": "https://preboardit.com/security/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where are documents processed?", "acceptedAnswer": {"@type": "Answer", "text": "Website audits and KYB checks run on Preboardit's own machine in Latvia (EU). Documents are not sent to third-party AI or cloud document-processing services."}}, {"@type": "Question", "name": "How long do you keep KYB documents?", "acceptedAnswer": {"@type": "Answer", "text": "They are deleted right after the report is generated, both from our systems and from the Telegram chat they were sent in. A KYB session that ends without a report is deleted automatically after one hour."}}, {"@type": "Question", "name": "Do you reuse results between clients?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every check is done for one client and delivered only to that client. We do not build a shared database of merchants or reuse one client's documents or results for another."}}, {"@type": "Question", "name": "Will you sign a DPA?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Our Data Processing Agreement under Article 28 GDPR is published on this site; write to info@preboardit.com and we countersign a PDF copy."}}]}]</script>
+<style>@font-face{font-family:"DM Sans";font-style:normal;font-display:swap;font-weight:400 700;src:url(/fonts/dm-sans.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/manrope-800.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/jbmono-400.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/jbmono-500.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:"DM Sans",system-ui,sans-serif;color:#0f172a;background:#fff;line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:#2563eb}.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:50;background:#0B1220;padding-top:env(safe-area-inset-top);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{color:#fff;font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:23px;letter-spacing:-1px;text-decoration:none;display:inline-flex;align-items:flex-end;line-height:1}
+.logo em{font-style:normal;color:#60a5fa}.logo i{width:6px;height:6px;border-radius:1.5px;background:#60a5fa;display:inline-block;margin:0 0 3px 2px}
+.btn{display:inline-block;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:10px 18px;font-size:15px}
+.hero{background:#0B1220;color:#fff;padding:56px 0 48px}.hero .kick{color:#60a5fa;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-1.5px;margin:12px 0 14px;max-width:860px}
+.hero p{color:#cbd5e1;max-width:720px;font-size:18px}.meta{color:#94a3b8;font-size:14px;margin-top:18px}
+article{max-width:760px;margin:0 auto;padding:44px 24px 24px}
+article h2{font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:28px;letter-spacing:-.6px;margin:40px 0 12px;line-height:1.2}
+article h3{font-size:19px;margin:26px 0 8px}article p{margin:0 0 14px}article ul,article ol{margin:0 0 16px 22px}article li{margin:6px 0}
+.tldr{background:#f1f5ff;border-left:4px solid #2563eb;border-radius:10px;padding:16px 20px;margin:0 0 26px}
+.check{list-style:none;margin-left:0}.check li{padding-left:30px;position:relative}.check li:before{content:"";position:absolute;left:0;top:7px;width:18px;height:18px;border-radius:5px;border:2px solid #2563eb}
+table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e2e8f0;vertical-align:top}th{background:#f8fafc;font-weight:700}
+.cta{background:#0B1220;color:#fff;border-radius:18px;padding:28px;margin:40px 0 10px}.cta h2{color:#fff;margin-top:0}.cta p{color:#cbd5e1}
+.note{color:#64748b;font-size:14px;border-top:1px solid #e2e8f0;padding-top:16px;margin-top:30px}
+footer{background:#0B1220;color:#94a3b8;font-size:14px;padding:30px 0;margin-top:40px}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:#cbd5e1}
+@media(max-width:560px){body{font-size:16px}.hero{padding:38px 0 34px}article{padding-top:30px}th,td{padding:8px}}
+.steps{counter-reset:s;list-style:none;margin:0 0 20px}.steps>li{counter-increment:s;position:relative;padding:0 0 22px 56px;margin:0}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:12px;background:#0B1220;color:#fff;font:800 17px Manrope,system-ui;display:flex;align-items:center;justify-content:center}
+.steps>li h3{margin:6px 0 6px}
+.shot{display:block;margin:6px 0 10px;border:1px solid #e2e8f0;border-radius:12px;max-width:100%;height:auto;box-shadow:0 10px 30px rgba(15,23,42,.08)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0 20px}.grid2 a{text-decoration:none}
+.card2{border:1px solid #e2e8f0;border-radius:14px;padding:16px 18px;color:#0f172a;display:block}.card2 b{display:block;font-size:18px;margin-bottom:4px}.card2 span{color:#475569;font-size:15px}
+.soon{display:inline-block;background:#e0e7ff;color:#3730a3;font:700 12px "DM Sans";letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.wl{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:22px;margin:30px 0}.wl h2{margin-top:0}
+.wl form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wl input,.wl select,.wl textarea{font:inherit;font-size:15px;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;width:100%;background:#fff}
+.wl textarea,.wl .full{grid-column:1/-1}.wl button{border:0;cursor:pointer;font:inherit;font-weight:600}
+.okm{display:none;color:#15803d;font-weight:600}.errm{display:none;color:#b91c1c}
+.q{border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px;margin:0 0 10px}.q p{margin:0 0 10px;font-weight:600}.q small{display:block;color:#64748b;font-weight:400;font-size:14px;margin-top:2px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}.opts label{border:1px solid #cbd5e1;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px;user-select:none}
+.opts input{position:absolute;opacity:0;pointer-events:none}.opts input:checked+span{color:#fff}.opts label:has(input:checked){background:#2563eb;border-color:#2563eb;color:#fff}
+.grp{font:800 13px Manrope,system-ui;letter-spacing:1.5px;text-transform:uppercase;color:#2563eb;margin:26px 0 10px}
+#res{scroll-margin-top:84px;display:none;background:#0B1220;color:#fff;border-radius:18px;padding:24px;margin:24px 0}#res h2{color:#fff;margin:0 0 6px}#res p{color:#cbd5e1}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:12px 0 16px}.bar i{display:block;height:100%;background:#22c55e;width:0;transition:width .6s}
+#fix li{margin:8px 0;color:#e2e8f0}#fix b{color:#fff}
+.pill{display:inline-block;font:700 12px "DM Sans";padding:3px 9px;border-radius:99px;margin-right:6px}.pill.r{background:#fee2e2;color:#991b1b}.pill.a{background:#fef3c7;color:#92400e}
+@media(max-width:560px){.grid2,.wl form{grid-template-columns:1fr}.steps>li{padding-left:48px}}
+
+.dt{width:100%;border-collapse:collapse;margin:8px 0 22px;font-size:15px}.dt th,.dt td{text-align:left;padding:10px 12px;border-bottom:1px solid #e2e8f0;vertical-align:top}
+.dt th{background:#0B1220;color:#fff;font-weight:600;font-size:13px;letter-spacing:.3px}.dt tr:nth-child(even) td{background:#f8fafc}
+.tag{display:inline-block;font:700 12px "DM Sans";padding:3px 9px;border-radius:99px;background:#dcfce7;color:#166534}
+.tag.b{background:#e0e7ff;color:#3730a3}
+.legal h2{font-size:22px}.legal h3{font-size:17px;margin:18px 0 6px}.legal ol{padding-left:22px}.legal li{margin:6px 0}
+.meta{color:#64748b;font-size:14px}
+@media(max-width:640px){.dt thead{display:none}.dt tr{display:block;border:1px solid #e2e8f0;border-radius:12px;margin:0 0 10px;padding:6px 0}
+.dt td{display:block;border:0;padding:6px 14px}.dt tr:nth-child(even) td{background:none}
+.dt td[data-label]:before{content:attr(data-label);display:block;font:700 11px "DM Sans",sans-serif;text-transform:uppercase;color:#64748b;letter-spacing:.6px;margin-bottom:2px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="/" aria-label="Preboardit home">preboard<em>it</em><i></i></a><a class="btn" href="/#pilot">Free audit</a></div></nav>
+<header class="hero"><div class="wrap"><div class="kick">Trust</div><h1>Security & data processing</h1><p>Where your data is processed, how long it is kept, who our sub-processors are and how we test merchant websites.</p></div></header>
+<article>
+
+<div class="tldr"><b>In short:</b> we act as a processor for the PSPs, acquirers and ISOs we work for. KYB documents are deleted right after the report, reports after 90 days, and nothing is reused between clients. We never pay with real cards, never bypass captchas and only test websites we are asked to review.</div>
+
+<h2>What we process</h2>
+<table class="dt"><thead><tr><th>Service</th><th>Data</th><th>Kept for</th></tr></thead><tbody>
+<tr><td data-label="Service"><b>Website audit</b></td><td data-label="Data">Public content of the merchant's website, screenshots, how its public web servers respond, e-mails it sends to our test mailbox</td><td data-label="Kept for">Report and screenshots: 90 days, then deleted automatically</td></tr>
+<tr><td data-label="Service"><b>KYB document check</b></td><td data-label="Data">Company documents you upload. They may contain names and roles of directors, shareholders and beneficial owners</td><td data-label="Kept for"><span class="tag">Deleted right after the report</span>, including from the Telegram chat. Sessions without a report: deleted after 1 hour. Report: 90 days</td></tr>
+<tr><td data-label="Service"><b>Merchant monitoring</b></td><td data-label="Data">Snapshots of the merchant's public website (text of the home and legal pages)</td><td data-label="Kept for">The latest snapshot only, while monitoring is active; deleted when you stop monitoring</td></tr>
+<tr><td data-label="Service"><b>Requests and calls</b></td><td data-label="Data">Name, work e-mail, company and your message</td><td data-label="Kept for">Up to 24 months after our last contact</td></tr>
+</tbody></table>
+
+<h2>Where it is processed</h2>
+<p>Audits, KYB checks and monitoring run on Preboardit's own machine in Riga, Latvia (EU). Documents are not sent to external AI, OCR or document-processing services: text is read locally. For company data we query the official public registers with the company number only: Companies House (UK), the Register of Enterprises (Latvia), the e-Business Register (Estonia) and GLEIF.</p>
+
+<h2>Sub-processors</h2>
+<table class="dt"><thead><tr><th>Provider</th><th>Purpose</th><th>Data involved</th></tr></thead><tbody>
+<tr><td data-label="Provider">Telegram</td><td data-label="Purpose">Delivery of requests, documents and reports through the Preboardit bot</td><td data-label="Data involved">Messages and files you send; document messages are removed from the chat after the report</td></tr>
+<tr><td data-label="Provider">GitHub Pages</td><td data-label="Purpose">Hosting of preboardit.com</td><td data-label="Data involved">Standard web server logs</td></tr>
+<tr><td data-label="Provider">FormSubmit</td><td data-label="Purpose">Delivers website form submissions to our e-mail</td><td data-label="Data involved">Form contents</td></tr>
+<tr><td data-label="Provider">Namecheap Private Email</td><td data-label="Purpose">Our e-mail</td><td data-label="Data involved">Correspondence</td></tr>
+<tr><td data-label="Provider">Calendly</td><td data-label="Purpose">Call booking</td><td data-label="Data involved">Name, e-mail, chosen time</td></tr>
+<tr><td data-label="Provider">Google Analytics</td><td data-label="Purpose">Website analytics, only after you accept cookies</td><td data-label="Data involved">Pseudonymous usage data</td></tr>
+</tbody></table>
+<p class="meta">Where a provider processes data outside the EEA, transfers rely on the provider's own safeguards, such as the EU–US Data Privacy Framework or Standard Contractual Clauses. We tell DPA customers about new sub-processors in advance.</p>
+
+<h2>How we test merchant websites</h2>
+<ul class="check">
+<li>Only websites a client or the merchant asked us to review</li>
+<li>Test payments only with the payment provider's published test cards in sandbox mode; never a real card, never a live charge</li>
+<li>No captcha bypassing and no attempts to get past logins or other protections</li>
+<li>The PCI pre-scan is non-intrusive: it reads public web ports, TLS and headers. It is not an ASV scan and does not exploit anything</li>
+<li>Test accounts are created with Preboardit's own mailbox, never with someone else's identity</li>
+</ul>
+
+<h2>Security measures</h2>
+<ul class="check">
+<li>Access to the processing machine and reports is limited to the founder</li>
+<li>Encrypted connections (HTTPS / TLS) for the website, the registers and Telegram</li>
+<li>Reports are sent only to the chat or e-mail of the client who requested them</li>
+<li>No shared merchant database, no reuse of documents or results between clients</li>
+<li>Automatic deletion: KYB documents after the report, reports and screenshots after 90 days</li>
+<li>Error logs contain no document contents</li>
+</ul>
+
+<h2>Incidents</h2>
+<p>If a personal data breach affects your data, we notify you without undue delay and within 48 hours of becoming aware of it, with what happened, what data is involved and what we are doing about it, so you can meet your own obligations.</p>
+
+<h2>Coming next</h2>
+<p>For enterprise clients we are adding a dedicated EU upload portal, so KYB documents don't pass through a messaging app at all. <a href="mailto:info@preboardit.com">Ask us</a> if you need it before your first pilot.</p>
+
+<p><a href="/dpa/">Data Processing Agreement</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a></p>
+<h2>FAQ</h2><h3>Where are documents processed?</h3><p>Website audits and KYB checks run on Preboardit&#x27;s own machine in Latvia (EU). Documents are not sent to third-party AI or cloud document-processing services.</p><h3>How long do you keep KYB documents?</h3><p>They are deleted right after the report is generated, both from our systems and from the Telegram chat they were sent in. A KYB session that ends without a report is deleted automatically after one hour.</p><h3>Do you reuse results between clients?</h3><p>No. Every check is done for one client and delivered only to that client. We do not build a shared database of merchants or reuse one client&#x27;s documents or results for another.</p><h3>Will you sign a DPA?</h3><p>Yes. Our Data Processing Agreement under Article 28 GDPR is published on this site; write to info@preboardit.com and we countersign a PDF copy.</p>
+
+</article>
+<footer><div class="wrap"><div><a class="logo" href="/">preboard<em>it</em><i></i></a><br>Merchant website audits for PSPs, acquirers and ISOs · <a href="mailto:info@preboardit.com">info@preboardit.com</a></div><div>© 2026 Preboardit · <a href="/how-it-works/">How it works</a> · <a href="/check/">Free check</a> · <a href="/industries/">Industries</a> · <a href="/pricing/">Pricing</a> · <a href="/guides/">Guides</a> · <a href="/security/">Security</a> · <a href="/dpa/">DPA</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="#" onclick="pbCookieSettings();return false">Cookies</a><br>Made by <a href="https://aleksandrssuslovs.life" target="_blank" rel="noopener">AS Life</a></div></div></footer>
+
+</body>
+</html>
