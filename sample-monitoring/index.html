@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/js/consent.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1220">
+<title>Sample Merchant Monitoring Dashboard | Preboardit</title>
+<meta name="description" content="See what ongoing merchant monitoring looks like: monitored merchants, change history with before and after, and the alert your team receives.">
+<link rel="canonical" href="https://preboardit.com/sample-monitoring/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://preboardit.com/sample-monitoring/"><meta property="og:site_name" content="Preboardit">
+<meta property="og:title" content="Merchant monitoring: sample"><meta property="og:description" content="See what ongoing merchant monitoring looks like: monitored merchants, change history with before and after, and the alert your team receives."><meta property="og:image" content="https://preboardit.com/img/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Merchant monitoring: sample", "url": "https://preboardit.com/sample-monitoring/", "description": "See what ongoing merchant monitoring looks like: monitored merchants, change history with before and after, and the alert your team receives.", "isPartOf": {"@id": "https://preboardit.com/#website"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Preboardit", "item": "https://preboardit.com/"}, {"@type": "ListItem", "position": 2, "name": "Merchant monitoring: sample", "item": "https://preboardit.com/sample-monitoring/"}]}]</script>
+<style>@font-face{font-family:"DM Sans";font-style:normal;font-display:swap;font-weight:400 700;src:url(/fonts/dm-sans.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/manrope-800.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/jbmono-400.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/jbmono-500.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:"DM Sans",system-ui,sans-serif;color:#0f172a;background:#fff;line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:#2563eb}.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:50;background:#0B1220;padding-top:env(safe-area-inset-top);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{color:#fff;font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:23px;letter-spacing:-1px;text-decoration:none;display:inline-flex;align-items:flex-end;line-height:1}
+.logo em{font-style:normal;color:#60a5fa}.logo i{width:6px;height:6px;border-radius:1.5px;background:#60a5fa;display:inline-block;margin:0 0 3px 2px}
+.btn{display:inline-block;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:10px 18px;font-size:15px}
+.hero{background:#0B1220;color:#fff;padding:56px 0 48px}.hero .kick{color:#60a5fa;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-1.5px;margin:12px 0 14px;max-width:860px}
+.hero p{color:#cbd5e1;max-width:720px;font-size:18px}.meta{color:#94a3b8;font-size:14px;margin-top:18px}
+article{max-width:760px;margin:0 auto;padding:44px 24px 24px}
+article h2{font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:28px;letter-spacing:-.6px;margin:40px 0 12px;line-height:1.2}
+article h3{font-size:19px;margin:26px 0 8px}article p{margin:0 0 14px}article ul,article ol{margin:0 0 16px 22px}article li{margin:6px 0}
+.tldr{background:#f1f5ff;border-left:4px solid #2563eb;border-radius:10px;padding:16px 20px;margin:0 0 26px}
+.check{list-style:none;margin-left:0}.check li{padding-left:30px;position:relative}.check li:before{content:"";position:absolute;left:0;top:7px;width:18px;height:18px;border-radius:5px;border:2px solid #2563eb}
+table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e2e8f0;vertical-align:top}th{background:#f8fafc;font-weight:700}
+.cta{background:#0B1220;color:#fff;border-radius:18px;padding:28px;margin:40px 0 10px}.cta h2{color:#fff;margin-top:0}.cta p{color:#cbd5e1}
+.note{color:#64748b;font-size:14px;border-top:1px solid #e2e8f0;padding-top:16px;margin-top:30px}
+footer{background:#0B1220;color:#94a3b8;font-size:14px;padding:30px 0;margin-top:40px}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:#cbd5e1}
+@media(max-width:560px){body{font-size:16px}.hero{padding:38px 0 34px}article{padding-top:30px}th,td{padding:8px}}.mm{display:none;position:relative}.mm summary{list-style:none;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:0}.mm summary::-webkit-details-marker{display:none}.mm summary:after{content:none!important}
+.mm summary span,.mm summary span:before,.mm summary span:after{content:"";display:block;width:22px;height:2px;border-radius:2px;background:#fff;position:relative;transition:transform .2s}.mm summary span:before{position:absolute;top:-7px}.mm summary span:after{position:absolute;top:7px}
+.mm[open] summary span{background:transparent}.mm[open] summary span:before{transform:translateY(7px) rotate(45deg)}.mm[open] summary span:after{transform:translateY(-7px) rotate(-45deg)}
+nav details.mm{border:0;padding:0}.mm .mp{position:absolute;right:0;top:54px;width:240px;background:#111c33;border:1px solid rgba(148,163,184,.25);border-radius:14px;padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.mm .mp a{display:block;color:#e2e8f0!important;text-decoration:none;padding:11px 14px;border-radius:9px;font-size:16px}.mm .mp a:hover,.mm .mp a:focus{background:rgba(255,255,255,.08)}
+.nl{display:flex;align-items:center;gap:26px}.nl>a:not(.btn){color:#cbd5e1;text-decoration:none;font-size:14.5px}.nl>a:not(.btn):hover{color:#fff}
+@media(max-width:900px){.nl{gap:10px}.nl>a:not(.btn){display:none}.mm{display:block}}
+footer.ft{background:#0B1220;color:#94a3b8;font-size:15px;line-height:1.6;padding:60px 0 26px;text-align:left}footer.ft .wrap{display:block}
+.ft a{color:#cbd5e1;text-decoration:none}.ft a:hover{color:#fff}.ft-top{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;gap:36px}
+.ft-brand p{margin:14px 0 0;max-width:260px}.ft-soc a{margin-right:18px}.ft-col b{display:block;color:#fff;font-size:15px;margin-bottom:12px}.ft-col ul{list-style:none;margin:0;padding:0}.ft-col li{margin:0 0 9px;padding:0}
+.ft-bot{display:flex;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;border-top:1px solid rgba(148,163,184,.18);margin-top:44px;padding-top:22px;font-size:14px}.ft-legal a{margin-right:20px}
+@media(max-width:900px){.ft-top{grid-template-columns:1fr 1fr;gap:32px 24px}.ft-brand{grid-column:1/-1}.ft-brand p{max-width:none}}
+@media(max-width:560px){footer.ft{padding:44px 0 24px}.ft-bot{flex-direction:column;margin-top:34px}.ft-col a{display:inline-block;padding:3px 0}.ft-col li{margin-bottom:5px}}
+</style>
+<style id="democss">
+.demo{max-width:1120px;margin:0 auto;padding:40px 24px 80px}
+.demo .note{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:12px 16px;font-size:14.5px;margin:0 0 26px}
+.rp{background:#fff;border:1px solid #e2e8f0;border-radius:20px;box-shadow:0 20px 50px -30px rgba(15,23,42,.35);overflow:hidden}
+.rp-head{background:#0B1220;color:#fff;padding:28px 30px;display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center}
+.rp-head small{display:block;color:#7DD3FC;letter-spacing:.14em;font-size:11.5px;text-transform:uppercase;margin-bottom:8px}
+.rp-head h2{margin:0 0 4px;font-size:26px;color:#fff;letter-spacing:-.01em}
+.rp-head .mono{font-family:"JetBrains Mono",ui-monospace,monospace;color:#93c5fd;font-size:13px}
+.verdict{margin-top:16px;font-size:30px;font-weight:800;color:#f87171}
+.verdict.ok{color:#4ade80}.verdict.mid{color:#fbbf24}
+.drv{color:#94a3b8;font-size:13.5px;margin-top:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{border:1px solid rgba(148,163,184,.25);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:26px;line-height:1.1}.stat span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8}
+.c-crit b{color:#f87171}.c-high b{color:#fb7185}.c-med b{color:#fbbf24}.c-low b{color:#94a3b8}
+.rp-body{padding:26px 30px}
+.rp-body h3{display:flex;align-items:center;gap:10px;font-size:19px;margin:28px 0 12px}
+.rp-body h3:first-child{margin-top:0}
+.rp-body h3 i{font-style:normal;font-family:"JetBrains Mono",monospace;color:#2563EB;font-size:13px;border-left:3px solid #2563EB;padding-left:8px}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th{background:#0B1220;color:#fff;text-align:left;font-weight:600;padding:10px 12px;font-size:13px}
+.tbl td{padding:10px 12px;border-bottom:1px solid #eef2f7;vertical-align:top}
+.pill{display:inline-block;white-space:nowrap;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;letter-spacing:.04em}
+.p-pass{background:#dcfce7;color:#166534}.p-fail{background:#fee2e2;color:#b91c1c}.p-done{background:#e0f2fe;color:#075985}
+.p-high{background:#fee2e2;color:#b91c1c}.p-med{background:#fef3c7;color:#92400e}.p-low{background:#f1f5f9;color:#475569}.p-crit{background:#7f1d1d;color:#fff}
+.fd{border:1px solid #fecaca;background:#fef2f2;border-left:4px solid #ef4444;border-radius:12px;padding:14px 16px;margin:0 0 12px}
+.fd.m{border-color:#fde68a;background:#fffbeb;border-left-color:#f59e0b}
+.fd h4{margin:0 0 6px;font-size:15.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fd p{margin:4px 0;font-size:14.5px;color:#334155}.fd .ev{color:#64748b;font-size:13px}
+.mail{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px;font-size:14.5px;white-space:pre-wrap;font-family:inherit;margin:0}
+.copy{margin-top:10px;border:0;background:#2563EB;color:#fff;font:inherit;font-weight:600;padding:9px 16px;border-radius:10px;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.demo-cta{margin-top:34px;background:#0B1220;color:#cbd5e1;border-radius:18px;padding:26px 28px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.demo-cta h3{color:#fff;margin:0 0 4px;font-size:21px}.demo-cta p{margin:0}
+.demo-cta a.ghost{color:#e2e8f0;border:1.5px solid rgba(148,163,184,.4);border-radius:10px;padding:10px 16px;font-weight:600;text-decoration:none;margin-left:8px}
+/* monitoring */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.kpi{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px 18px}
+.kpi b{display:block;font-size:28px;color:#0f172a}.kpi span{color:#64748b;font-size:13.5px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.d-ok{background:#22c55e}.d-warn{background:#f59e0b}.d-bad{background:#ef4444}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid #e2e8f0}
+.tl li{position:relative;margin:0 0 18px;padding:0}
+.tl li:before{content:"";position:absolute;left:-29px;top:5px;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid #fff;box-shadow:0 0 0 2px #e2e8f0}
+.tl li.w:before{background:#f59e0b}.tl li.b:before{background:#ef4444}
+.tl time{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:#64748b}
+.tl b{display:block;margin:2px 0}.tl p{margin:0;color:#475569;font-size:14.5px}
+.diff{font-family:"JetBrains Mono",monospace;font-size:12.5px;background:#0B1220;color:#cbd5e1;border-radius:10px;padding:10px 12px;margin-top:6px;white-space:pre-wrap}
+.diff .a{color:#4ade80}.diff .r{color:#f87171}
+.tg{background:#17212b;border-radius:16px;padding:16px;max-width:420px}
+.tg-h{display:flex;gap:10px;align-items:center;color:#fff;font-weight:600;margin-bottom:12px;font-size:14.5px}
+.tg-h i{width:34px;height:34px;border-radius:50%;background:#2563EB;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800}
+.tg-h small{display:block;color:#7f91a4;font-weight:400;font-size:12px}
+.bub{background:#182533;border:1px solid #22303e;color:#e5edf5;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:14px;line-height:1.5;white-space:pre-wrap}
+.bub .t{color:#7f91a4;font-size:11.5px;text-align:right;display:block;margin-top:4px}
+@media(max-width:860px){.rp-body,.rp-head{padding:20px 16px}.rp-head,.two{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.tbl{font-size:13.5px}.tbl th,.tbl td{padding:8px}.hide-m{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="/" aria-label="Preboardit home">preboard<em>it</em><i></i></a><div class="nl"><a href="/#checks">What we check</a><a href="/how-it-works/">How it works</a><a href="/check/">Free check</a><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a class="btn" href="/#pilot">Free audit</a><details class="mm"><summary aria-label="Menu"><span></span></summary><div class="mp"><a href="/for-psps/">For PSPs</a><a href="/for-merchants/">For merchants</a><a href="/how-it-works/">How it works</a><a href="/check/">Free check</a><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a href="/faq/">FAQ</a><a href="/security/">Security</a><a href="/#about">About</a></div></details></div></div></nav>
+<header class="hero"><div class="wrap"><div class="kick">Sample dashboard</div><h1>Merchant monitoring: sample</h1><p>What your team sees when boarded merchants are re-checked on a schedule: the merchant list, a history of every change, and the alert that arrives when something matters.</p></div></header>
+<main class="demo"><div class="note">Sample data. The merchants and domains below are fictional.</div>
+<div class="kpis"><div class="kpi"><b>5</b><span>merchants monitored</span></div><div class="kpi"><b>23</b><span>checks this month</span></div><div class="kpi"><b>3</b><span>merchants with changes</span></div><div class="kpi"><b>2</b><span>high-severity alerts</span></div></div>
+<div class="rp"><div class="rp-body">
+ <h3><i>01</i>Monitored merchants</h3>
+ <table class="tbl"><tr><th>Merchant</th><th class="hide-m">Website</th><th>Checks</th><th class="hide-m">Last check</th><th>Status</th></tr>
+ <tr><td><span class="dot d-bad"></span>Northwind Outdoor</td><td class="hide-m" style="font-family:JetBrains Mono,monospace;font-size:13px">northwind-outdoor.example</td><td>Weekly</td><td class="hide-m">28 Dec</td><td><span class="pill p-high">2 high</span></td></tr><tr><td><span class="dot d-warn"></span>Bluefin Supplements</td><td class="hide-m" style="font-family:JetBrains Mono,monospace;font-size:13px">bluefin-supplements.example</td><td>Daily</td><td class="hide-m">30 Dec</td><td><span class="pill p-med">1 medium</span></td></tr><tr><td><span class="dot d-ok"></span>Lumen Dating</td><td class="hide-m" style="font-family:JetBrains Mono,monospace;font-size:13px">lumen-dating.example</td><td>Daily</td><td class="hide-m">30 Dec</td><td><span class="pill p-pass">No changes</span></td></tr><tr><td><span class="dot d-ok"></span>Kestrel Games</td><td class="hide-m" style="font-family:JetBrains Mono,monospace;font-size:13px">kestrel-games.example</td><td>Weekly</td><td class="hide-m">28 Dec</td><td><span class="pill p-pass">No changes</span></td></tr><tr><td><span class="dot d-warn"></span>Harbor Subscriptions</td><td class="hide-m" style="font-family:JetBrains Mono,monospace;font-size:13px">harbor-box.example</td><td>Weekly</td><td class="hide-m">27 Dec</td><td><span class="pill p-med">1 medium</span></td></tr></table>
+ <div class="two" style="margin-top:8px">
+  <div><h3><i>02</i>Northwind Outdoor: history</h3>
+   <ul class="tl">
+    <li><time>30 Nov 2026</time><b>Monitoring started</b><p>Baseline saved. Legal pages found: Terms, Refund policy, Privacy, Delivery, Contact.</p></li>
+    <li><time>7 Dec 2026</time><b>No changes</b><p>All legal pages, checkout and certificate as in the baseline.</p></li>
+    <li class="w"><time>14 Dec 2026</time><b>Terms of service changed</b><p>Refund window shortened.</p>
+     <div class="diff"><span class="r">− Refunds are accepted within 30 days of delivery.</span>
+<span class="a">+ Refunds are accepted within 7 days of delivery.</span></div></li>
+    <li><time>21 Dec 2026</time><b>No changes</b><p>Nothing new since 14 Dec.</p></li>
+    <li class="b"><time>28 Dec 2026</time><b>4 changes, 2 high</b><p>Refund policy removed, new high-risk products, checkout on another domain, certificate expiring.</p></li>
+   </ul></div>
+  <div><h3><i>03</i>The alert your team receives</h3>
+   <div class="tg"><div class="tg-h"><i>P</i><div>Preboardit<small>bot</small></div></div>
+   <div class="bub">👁 northwind-outdoor.example — 4 change(s) since the last check
+🔴 Refund policy page no longer found
+   before: /refund-policy
+   now: 404
+🔴 New high-risk products on the site
+   CBD oil, e-cigarettes
+🟠 Checkout moved to another domain
+   before: northwind-outdoor.example/checkout
+   now: pay-nw-store.example/checkout
+🟠 HTTPS certificate expires soon
+   9 days left
+
+Re-run a full audit to confirm: send the link to the bot.<span class="t">28 Dec, 09:02</span></div></div>
+   <p style="color:#64748b;font-size:14px;margin-top:12px">Alerts arrive in Telegram. Each one says what changed, what it was before and what it is now.</p></div>
+ </div>
+ <h3><i>04</i>What is watched</h3>
+ <table class="tbl"><tr><th>Change</th><th>Why it matters</th></tr>
+ <tr><td>Refund, terms, privacy or delivery page removed or changed</td><td>Card scheme rules and disputes rely on these pages</td></tr>
+ <tr><td>New or prohibited products</td><td>The MCC and risk assessment may no longer be right</td></tr>
+ <tr><td>Checkout, descriptor or domain changes</td><td>Possible transaction laundering or an undeclared website</td></tr>
+ <tr><td>HTTPS certificate expiring or invalid</td><td>Customers see security warnings at checkout</td></tr>
+ <tr><td>New PCI pre-scan failures</td><td>Issues the quarterly ASV scan will fail</td></tr></table>
+</div></div>
+<div class="demo-cta"><div><h3>Monitor your boarded merchants</h3><p>Daily or weekly checks, with an alert only when something changes.</p></div>
+<div><a class="btn" href="/#pilot">Start monitoring</a><a class="ghost" href="/merchant-monitoring/">How it works</a></div></div></main>
+<footer class="ft"><div class="wrap">
+  <div class="ft-top">
+    <div class="ft-brand"><a class="logo" href="/" aria-label="Preboardit home">preboard<em>it</em><i></i></a>
+      <p>Merchant website audits for PSPs, acquirers and ISOs.</p>
+      <p><a href="mailto:info@preboardit.com">info@preboardit.com</a><br><a href="https://t.me/pboardit" target="_blank" rel="noopener">Telegram @pboardit</a></p>
+      <p class="ft-soc"><a href="https://www.linkedin.com/company/preboardit" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/preboardit" target="_blank" rel="noopener">Instagram</a></p></div>
+    <div class="ft-col"><b>Product</b><ul><li><a href="/#checks">Website audit</a></li><li><a href="/#pci">PCI pre-scan</a></li><li><a href="/kyb-document-checks/">KYB document checks</a></li><li><a href="/merchant-monitoring/">Merchant monitoring</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
+    <div class="ft-col"><b>Who it's for</b><ul><li><a href="/for-psps/">PSPs and acquirers</a></li><li><a href="/for-merchants/">Merchants</a></li><li><a href="/industries/">Industries</a></li></ul></div>
+    <div class="ft-col"><b>Resources</b><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/check/">Free check</a></li><li><a href="/guides/">Guides</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/sample-report.pdf" target="_blank" rel="noopener">Sample audit</a></li><li><a href="/sample-kyb/">Sample KYB report</a></li><li><a href="/sample-monitoring/">Sample monitoring</a></li></ul></div>
+    <div class="ft-col"><b>Company</b><ul><li><a href="/#about">About</a></li><li><a href="https://calendly.com/preboardit-info/preboardit-intro-call" target="_blank" rel="noopener">Book a call</a></li><li><a href="/security/">Security</a></li><li><a href="/dpa/">DPA</a></li></ul></div>
+  </div>
+  <div class="ft-bot"><span>© 2026 Preboardit · Riga, Latvia</span><span class="ft-legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="#" onclick="pbCookieSettings();return false">Cookies</a></span><span>Made by <a href="https://aleksandrssuslovs.life" target="_blank" rel="noopener">AS Life</a></span></div>
+</div></footer>
+</body>
+</html>
