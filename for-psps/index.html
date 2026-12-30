@@ -41,16 +41,29 @@ table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:15px}th,td
 .cta{background:#0B1220;color:#fff;border-radius:18px;padding:28px;margin:40px 0 10px}.cta h2{color:#fff;margin-top:0}.cta p{color:#cbd5e1}
 .note{color:#64748b;font-size:14px;border-top:1px solid #e2e8f0;padding-top:16px;margin-top:30px}
 footer{background:#0B1220;color:#94a3b8;font-size:14px;padding:30px 0;margin-top:40px}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:#cbd5e1}
-@media(max-width:560px){body{font-size:16px}.hero{padding:38px 0 34px}article{padding-top:30px}th,td{padding:8px}}</style>
+@media(max-width:560px){body{font-size:16px}.hero{padding:38px 0 34px}article{padding-top:30px}th,td{padding:8px}}.mm{display:none;position:relative}.mm summary{list-style:none;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:0}.mm summary::-webkit-details-marker{display:none}.mm summary:after{content:none!important}
+.mm summary span,.mm summary span:before,.mm summary span:after{content:"";display:block;width:22px;height:2px;border-radius:2px;background:#fff;position:relative;transition:transform .2s}.mm summary span:before{position:absolute;top:-7px}.mm summary span:after{position:absolute;top:7px}
+.mm[open] summary span{background:transparent}.mm[open] summary span:before{transform:translateY(7px) rotate(45deg)}.mm[open] summary span:after{transform:translateY(-7px) rotate(-45deg)}
+nav details.mm{border:0;padding:0}.mm .mp{position:absolute;right:0;top:54px;width:240px;background:#111c33;border:1px solid rgba(148,163,184,.25);border-radius:14px;padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.mm .mp a{display:block;color:#e2e8f0!important;text-decoration:none;padding:11px 14px;border-radius:9px;font-size:16px}.mm .mp a:hover,.mm .mp a:focus{background:rgba(255,255,255,.08)}
+.nl{display:flex;align-items:center;gap:26px}.nl>a:not(.btn){color:#cbd5e1;text-decoration:none;font-size:14.5px}.nl>a:not(.btn):hover{color:#fff}
+@media(max-width:900px){.nl{gap:10px}.nl>a:not(.btn){display:none}.mm{display:block}}
+footer.ft{background:#0B1220;color:#94a3b8;font-size:15px;line-height:1.6;padding:60px 0 26px;text-align:left}footer.ft .wrap{display:block}
+.ft a{color:#cbd5e1;text-decoration:none}.ft a:hover{color:#fff}.ft-top{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;gap:36px}
+.ft-brand p{margin:14px 0 0;max-width:260px}.ft-soc a{margin-right:18px}.ft-col b{display:block;color:#fff;font-size:15px;margin-bottom:12px}.ft-col ul{list-style:none;margin:0;padding:0}.ft-col li{margin:0 0 9px;padding:0}
+.ft-bot{display:flex;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;border-top:1px solid rgba(148,163,184,.18);margin-top:44px;padding-top:22px;font-size:14px}.ft-legal a{margin-right:20px}
+@media(max-width:900px){.ft-top{grid-template-columns:1fr 1fr;gap:32px 24px}.ft-brand{grid-column:1/-1}.ft-brand p{max-width:none}}
+@media(max-width:560px){footer.ft{padding:44px 0 24px}.ft-bot{flex-direction:column;margin-top:34px}.ft-col a{display:inline-block;padding:3px 0}.ft-col li{margin-bottom:5px}}
+</style>
 </head>
 <body>
-<nav><div class="wrap"><a class="logo" href="/" aria-label="Preboardit home">preboard<em>it</em><i></i></a><a class="btn" href="/#pilot">Free audit</a></div></nav>
+<nav><div class="wrap"><a class="logo" href="/" aria-label="Preboardit home">preboard<em>it</em><i></i></a><div class="nl"><a href="/#checks">What we check</a><a href="/how-it-works/">How it works</a><a href="/check/">Free check</a><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a class="btn" href="/#pilot">Free audit</a><details class="mm"><summary aria-label="Menu"><span></span></summary><div class="mp"><a href="/for-psps/">For PSPs</a><a href="/for-merchants/">For merchants</a><a href="/how-it-works/">How it works</a><a href="/check/">Free check</a><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a href="/security/">Security</a><a href="/#about">About</a></div></details></div></div></nav>
 <header class="hero"><div class="wrap"><div class="kick">For PSPs, acquirers & ISOs</div><h1>Review every merchant website the same way, in minutes</h1><p>Consistent, evidence-based website reviews for onboarding and underwriting teams.</p></div></header>
 <article>
 <div class="tldr"><b>For PSPs, acquirers and ISOs:</b> send a merchant's website and get a full pre-onboarding review in minutes, the same way every time, with evidence your risk team, auditors and the card schemes can follow.</div>
 
 <h2>The problem</h2>
-<p>Website review is the slowest, least consistent part of merchant onboarding. An analyst spends one to two hours per site, checks differ from person to person, and the merchant gets fixes in several rounds of e-mails. Meanwhile approvals wait.</p>
+<p>Website review is the slowest, least consistent part of merchant onboarding. An analyst spends 30 to 60 minutes per site, checks differ from person to person, and the merchant gets fixes in several rounds of e-mails. Meanwhile approvals wait.</p>
 
 <h2>What Preboardit does</h2>
 <ul class="check">
@@ -66,7 +79,7 @@ footer{background:#0B1220;color:#94a3b8;font-size:14px;padding:30px 0;margin-top
 <tr><td>Pre-application</td><td>Send merchants a readiness check before they apply</td></tr>
 <tr><td>Underwriting</td><td>Attach the report to the merchant file as evidence of the website review</td></tr>
 <tr><td>Go-live</td><td>Re-check after the merchant applies fixes</td></tr>
-<tr><td>Portfolio</td><td>Periodic re-checks of existing merchants (ongoing monitoring is on the roadmap)</td></tr></table>
+<tr><td>Portfolio</td><td>Scheduled re-checks of existing merchants with <a href="/merchant-monitoring/">ongoing monitoring</a> (beta)</td></tr></table>
 
 <h2>Integration</h2>
 <p>Start without any integration: send links through the form or by e-mail. For volume, an API with webhooks lets your onboarding system start an audit and receive the verdict, findings and PDFs automatically.</p>
@@ -76,6 +89,18 @@ footer{background:#0B1220;color:#94a3b8;font-size:14px;padding:30px 0;margin-top
 <p><a class="btn" href="https://calendly.com/preboardit-info/preboardit-intro-call">Book a call</a> &nbsp; <a href="/sample-report.pdf">See a sample report →</a></p>
 
 </article>
-<footer><div class="wrap"><div><a class="logo" href="/">preboard<em>it</em><i></i></a><br>Merchant website audits for PSPs, acquirers and ISOs · <a href="mailto:info@preboardit.com">info@preboardit.com</a></div><div>© 2026 Preboardit · <a href="/how-it-works/">How it works</a> · <a href="/check/">Free check</a> · <a href="/industries/">Industries</a> · <a href="/pricing/">Pricing</a> · <a href="/guides/">Guides</a> · <a href="/security/">Security</a> · <a href="/dpa/">DPA</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="#" onclick="pbCookieSettings();return false">Cookies</a><br>Made by <a href="https://aleksandrssuslovs.life" target="_blank" rel="noopener">AS Life</a></div></div></footer>
+<footer class="ft"><div class="wrap">
+  <div class="ft-top">
+    <div class="ft-brand"><a class="logo" href="/" aria-label="Preboardit home">preboard<em>it</em><i></i></a>
+      <p>Merchant website audits for PSPs, acquirers and ISOs.</p>
+      <p><a href="mailto:info@preboardit.com">info@preboardit.com</a><br><a href="https://t.me/pboardit" target="_blank" rel="noopener">Telegram @pboardit</a></p>
+      <p class="ft-soc"><a href="https://www.linkedin.com/company/preboardit" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/preboardit" target="_blank" rel="noopener">Instagram</a></p></div>
+    <div class="ft-col"><b>Product</b><ul><li><a href="/#checks">Website audit</a></li><li><a href="/#pci">PCI pre-scan</a></li><li><a href="/kyb-document-checks/">KYB document checks</a></li><li><a href="/merchant-monitoring/">Merchant monitoring</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
+    <div class="ft-col"><b>Who it's for</b><ul><li><a href="/for-psps/">PSPs and acquirers</a></li><li><a href="/for-merchants/">Merchants</a></li><li><a href="/industries/">Industries</a></li></ul></div>
+    <div class="ft-col"><b>Resources</b><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/check/">Free check</a></li><li><a href="/guides/">Guides</a></li><li><a href="/sample-report.pdf" target="_blank" rel="noopener">Sample report</a></li></ul></div>
+    <div class="ft-col"><b>Company</b><ul><li><a href="/#about">About</a></li><li><a href="https://calendly.com/preboardit-info/preboardit-intro-call" target="_blank" rel="noopener">Book a call</a></li><li><a href="/security/">Security</a></li><li><a href="/dpa/">DPA</a></li></ul></div>
+  </div>
+  <div class="ft-bot"><span>© 2026 Preboardit · Riga, Latvia</span><span class="ft-legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="#" onclick="pbCookieSettings();return false">Cookies</a></span><span>Made by <a href="https://aleksandrssuslovs.life" target="_blank" rel="noopener">AS Life</a></span></div>
+</div></footer>
 </body>
 </html>

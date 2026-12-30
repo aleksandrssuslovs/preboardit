@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0B1220">
 <title>Merchant Website Audit for PSPs &amp; Acquirers | Preboardit</title>
 <meta name="description" content="Audit a merchant's website before onboarding: Visa &amp; Mastercard rules, legal pages, test payments with 3-D Secure and a PCI pre-scan. PDF report in minutes.">
-<meta property="og:title" content="Preboardit — know what underwriting will find before the PSP does">
-<meta property="og:description" content="Merchant website audit against Visa & Mastercard rules, test payments and a PCI vulnerability pre-scan — in one PDF.">
+<meta property="og:title" content="Preboardit: review every merchant website in minutes, with evidence">
+<meta property="og:description" content="Merchant website audit against Visa & Mastercard rules, test payments and a PCI vulnerability pre-scan, delivered as PDF.">
 <meta property="og:image" content="https://preboardit.com/img/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="canonical" href="https://preboardit.com/">
 <meta name="robots" content="index,follow">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Preboardit">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Merchant Website Audit for PSPs &amp; Acquirers | Preboardit">
-<meta name="twitter:description" content="Know what underwriting will find — before the PSP does. Visa &amp; Mastercard rules, test payments and a PCI pre-scan in one PDF.">
+<meta name="twitter:description" content="Review every merchant website in minutes, with evidence. Visa &amp; Mastercard rules, test payments and a PCI pre-scan in PDF.">
 <meta name="twitter:image" content="https://preboardit.com/img/og-image.png">
 <!-- GOOGLE_SITE_VERIFICATION: paste the Search Console meta tag on the next line -->
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://preboardit.com/#website", "name": "Preboardit", "alternateName": "preboardit.com", "url": "https://preboardit.com/", "publisher": {"@id": "https://preboardit.com/#org"}}, {"@context": "https://schema.org", "@type": "Organization", "name": "Preboardit", "url": "https://preboardit.com", "logo": "https://preboardit.com/img/icon-512.png", "email": "info@preboardit.com", "founder": {"@type": "Person", "@id": "https://preboardit.com/#founder", "name": "Aleksandrs Suslovs", "jobTitle": "Founder", "worksFor": {"@id": "https://preboardit.com/#org"}}, "address": {"@type": "PostalAddress", "addressLocality": "Riga", "addressCountry": "LV"}, "sameAs": ["https://www.linkedin.com/company/preboardit", "https://www.instagram.com/preboardit"], "@id": "https://preboardit.com/#org", "description": "Merchant website audits for PSPs, acquirers and ISOs: Visa and Mastercard website rules, legal pages, checkout with test payments and a PCI pre-scan."}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Preboardit Merchant Website Audit", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://preboardit.com", "description": "Merchant website audit for PSPs, acquirers and ISOs: Visa and Mastercard website rules, consumer-law pages, checkout and test payments with 3-D Secure, and an ASV-style PCI pre-scan, delivered as PDF reports.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Free pilot"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How accurate is it?", "acceptedAnswer": {"@type": "Answer", "text": "Every finding includes evidence: the page, the quote and the rule it breaks. If something can't be checked automatically, for example a checkout behind a captcha, the report marks it \"manual check needed\" instead of guessing."}}, {"@type": "Question", "name": "Do you make real payments?", "acceptedAnswer": {"@type": "Answer", "text": "No. Test cards are entered only on payment pages in test or sandbox mode. On a live checkout the agent never enters a card. It still checks everything up to the card form (gateway iframe or own form, merchant country, T&C acceptance, price disclosure), and the report states that test payments were not performed."}}, {"@type": "Question", "name": "Is the pre-scan an ASV scan?", "acceptedAnswer": {"@type": "Answer", "text": "No. An official ASV scan under PCI DSS requirement 11.3.2 can only be performed by a PCI SSC Approved Scanning Vendor. We run a non-intrusive pre-scan of the site's web ports and score each finding the way an ASV does, so the merchant can fix problems before the quarterly scan. We also tell you which ASV report and AOC to request."}}, {"@type": "Question", "name": "Which rules and countries are covered?", "acceptedAnswer": {"@type": "Answer", "text": "Visa Core Rules and Mastercard Transaction Processing Rules for merchant websites, subscription and free-trial rules, PSD2 / UK SCA, PCI DSS v4, and consumer law by jurisdiction. Today that means the UK, Cyprus, Estonia and Hungary, with more on request."}}, {"@type": "Question", "name": "What happens to the data?", "acceptedAnswer": {"@type": "Answer", "text": "We only analyse information that is publicly visible on the merchant's website. No cardholder data is processed. Reports are private and shared only with the client who ordered them. We delete them on request and sign a DPA and NDA where needed."}}, {"@type": "Question", "name": "Can we integrate it into our onboarding?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Start by sending links through the form or by e-mail. Enterprise clients get an API and white-label reports, and pilot partners help decide what we build next."}}]}]</script>
@@ -57,6 +57,12 @@ nav .links a:hover{color:#fff}
 .btn.line:hover{background:#eff6ff}
 .btn.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);box-shadow:none}
 .btn.glass:hover{background:rgba(255,255,255,.14)}
+
+.mm{display:none;position:relative}.mm summary{list-style:none;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:0}.mm summary::-webkit-details-marker{display:none}.mm summary:after{content:none!important}
+.mm summary span,.mm summary span:before,.mm summary span:after{content:"";display:block;width:22px;height:2px;border-radius:2px;background:#fff;position:relative;transition:transform .2s}.mm summary span:before{position:absolute;top:-7px}.mm summary span:after{position:absolute;top:7px}
+.mm[open] summary span{background:transparent}.mm[open] summary span:before{transform:translateY(7px) rotate(45deg)}.mm[open] summary span:after{transform:translateY(-7px) rotate(-45deg)}
+nav details.mm{border:0;padding:0}.mm .mp{position:absolute;right:0;top:54px;width:240px;background:#111c33;border:1px solid rgba(148,163,184,.25);border-radius:14px;padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.mm .mp a{display:block;color:#e2e8f0!important;text-decoration:none;padding:11px 14px;border-radius:9px;font-size:16px}.mm .mp a:hover,.mm .mp a:focus{background:rgba(255,255,255,.08)}
 
 /* hero */
 header.hero{background:radial-gradient(1200px 600px at 85% -10%,rgba(125,211,252,.16),transparent 60%),linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,var(--navy3) 100%);color:#fff;padding:70px 0 110px;position:relative;overflow:hidden}
@@ -261,7 +267,7 @@ footer a:hover{color:#fff}
 }
 @media(max-width:900px){
  h1{font-size:38px;letter-spacing:-1px}.lead{font-size:17px}
- nav .links a.hide{display:none}
+ nav .links a.hide{display:none}.mm{display:block}
  .check form{grid-template-columns:1fr}
  .stats,.grid3,.steps,.plans{grid-template-columns:1fr 1fr}
  .pilot{grid-template-columns:1fr}
@@ -346,11 +352,17 @@ footer a:hover{color:#fff}
 .roadline .rl.soon i{background:#a5b4fc}
 .roadline .rl small{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:#93c5fd;font-weight:700}
 @media(max-width:560px){.announce{font-size:12.5px;padding:8px 12px}.roadline{margin-top:14px;gap:6px}.roadline .rl{font-size:12px;padding:5px 10px}}
+footer.ft{background:#0B1220;color:#94a3b8;font-size:15px;line-height:1.6;padding:60px 0 26px;text-align:left}footer.ft .wrap{display:block}
+.ft a{color:#cbd5e1;text-decoration:none}.ft a:hover{color:#fff}.ft-top{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;gap:36px}
+.ft-brand p{margin:14px 0 0;max-width:260px}.ft-soc a{margin-right:18px}.ft-col b{display:block;color:#fff;font-size:15px;margin-bottom:12px}.ft-col ul{list-style:none;margin:0;padding:0}.ft-col li{margin:0 0 9px;padding:0}
+.ft-bot{display:flex;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;border-top:1px solid rgba(148,163,184,.18);margin-top:44px;padding-top:22px;font-size:14px}.ft-legal a{margin-right:20px}
+@media(max-width:900px){.ft-top{grid-template-columns:1fr 1fr;gap:32px 24px}.ft-brand{grid-column:1/-1}.ft-brand p{max-width:none}}
+@media(max-width:560px){footer.ft{padding:44px 0 24px}.ft-bot{flex-direction:column;margin-top:34px}.ft-col a{display:inline-block;padding:3px 0}.ft-col li{margin-bottom:5px}}
 </style>
 </head>
 <body>
 
-<div class="announce"><b>New:</b> KYB document checks against Companies House, the Latvian and Estonian registers.<a href="/kyb-document-checks/">Try it →</a></div>
+<div class="announce"><b>New:</b> KYB document checks for UK and European companies.<a href="/kyb-document-checks/">Try it →</a></div>
 <nav><div class="wrap">
   <a class="logo" href="#" aria-label="Preboardit">preboard<em>it</em><i></i></a>
   <div class="links">
@@ -361,14 +373,15 @@ footer a:hover{color:#fff}
     <a class="hide" href="/pricing/">Pricing</a>
     <a class="hide" href="/guides/">Guides</a>
     <a class="btn small" href="#pilot">Request a pilot</a>
+    <details class="mm"><summary aria-label="Menu"><span></span></summary><div class="mp"><a href="/for-psps/">For PSPs</a><a href="/for-merchants/">For merchants</a><a href="/how-it-works/">How it works</a><a href="/check/">Free check</a><a href="/pricing/">Pricing</a><a href="/guides/">Guides</a><a href="/security/">Security</a><a href="/#about">About</a></div></details>
   </div>
 </div></nav>
 
 <header class="hero"><div class="wrap">
   <div>
     <div class="eyebrow"><span class="live"></span>For PSPs, acquirers and ISOs</div>
-    <h1>Know what underwriting will find&nbsp;— <span>before the PSP does.</span></h1>
-    <p class="lead">Paste a merchant's website. Our agent reads every page, goes through checkout with test cards and scans the web ports — then hands you a PDF against Visa and Mastercard rules, PCI DSS and consumer law, with evidence and a fix for every finding.</p>
+    <h1>Review every merchant website in minutes, <span>with evidence.</span></h1>
+    <p class="lead">Send a merchant's link. We read the site, go through checkout with test cards and scan the web ports. You get a PDF against Visa and Mastercard rules, PCI DSS and consumer law, with evidence and a fix for every finding.</p>
     <div class="roadline">
       <a class="rl" href="#checks"><i></i><small>Live</small> Website audit + PCI pre-scan</a>
       <a class="rl" href="/kyb-document-checks/"><i></i><small>Beta</small> KYB document checks</a>
@@ -382,25 +395,25 @@ footer a:hover{color:#fff}
         <button class="btn" id="go" type="submit">Get free audit</button>
       </form>
       <div class="row2">
-        <span>Free · PDF audit + PCI pre-scan by e-mail, usually within a few hours</span>
+        <span>Free · PDF audit + PCI pre-scan by e-mail within 24 hours</span>
         <span style="opacity:.75">By submitting you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a> and confirm you may request a review of this website.</span>
       </div>
       <div class="err" id="err"></div>
-      <div class="ok-msg" id="hok" style="margin-top:12px">Thank you — your request is in. The PDF audit and the PCI pre-scan will arrive at your e-mail, usually within a few hours.</div>
+      <div class="ok-msg" id="hok" style="margin-top:12px">Thank you — your request is in. The PDF audit and the PCI pre-scan will arrive at your e-mail within 24 hours.</div>
     </div>
   </div>
 
   <div class="console" aria-hidden="true">
     <div class="bar"><i></i><i></i><i></i><div class="url">preboardit agent → <b id="cu">demo-shop.preboardit.com</b></div></div>
     <div class="body" id="cb">
-      <div class="cl" data-r="TLS 1.3 · valid" data-c="g"><span class="ic"></span><span class="t">SSL, headers, company details</span><span class="r"></span></div>
-      <div class="cl" data-r="6 of 6 found" data-c="g"><span class="ic"></span><span class="t">Legal pages: terms, refunds, privacy…</span><span class="r"></span></div>
-      <div class="cl" data-r="17 / 19 pass" data-c="b"><span class="ic"></span><span class="t">Visa &amp; Mastercard website rules</span><span class="r"></span></div>
-      <div class="cl" data-r="account created" data-c="g"><span class="ic"></span><span class="t">Registration and login</span><span class="r"></span></div>
+      <div class="cl" data-r="name mismatch" data-c="x" data-fail="1"><span class="ic"></span><span class="t">SSL, headers, company details</span><span class="r"></span></div>
+      <div class="cl" data-r="no refund policy" data-c="x" data-fail="1"><span class="ic"></span><span class="t">Legal pages: terms, refunds, privacy…</span><span class="r"></span></div>
+      <div class="cl" data-r="12 / 16 pass" data-c="x" data-fail="1"><span class="ic"></span><span class="t">Visa &amp; Mastercard website rules</span><span class="r"></span></div>
+      <div class="cl" data-r="signed in" data-c="g"><span class="ic"></span><span class="t">Registration and login</span><span class="r"></span></div>
       <div class="cl" data-r="hosted iframe" data-c="g"><span class="ic"></span><span class="t">Cart → checkout → payment page</span><span class="r"></span></div>
       <div class="cl" data-r="4 / 4 as expected" data-c="g"><span class="ic"></span><span class="t">Test cards · 3-D Secure · declines</span><span class="r"></span></div>
       <div class="cl" data-r="TLS 1.0 on :8443" data-c="x" data-fail="1"><span class="ic"></span><span class="t">PCI pre-scan of web ports</span><span class="r"></span></div>
-      <div class="cl" data-r="2 findings" data-c="b"><span class="ic"></span><span class="t">Content, promises, spelling</span><span class="r"></span></div>
+      <div class="cl" data-r="no live chat" data-c="x" data-fail="1"><span class="ic"></span><span class="t">Content, promises, spelling</span><span class="r"></span></div>
       <div class="result-card" id="rc"><span class="pdf"></span><div><b>Merchant Compliance Audit.pdf</b><span>+ PCI External Vulnerability Pre-Scan.pdf</span></div><div class="score"><b id="sc">0%</b><span>scheme score</span></div></div>
     </div>
   </div>
@@ -430,19 +443,21 @@ footer a:hover{color:#fff}
 <section class="alt" id="report"><div class="wrap">
   <div class="kicker">Inside the report</div>
   <h2 class="rv">A decision document, not a list of warnings</h2>
-  <p class="sub rv">These are real pages from our sample audit of a demo merchant.</p>
+  <p class="sub rv">These pages come from our sample audit. We built a demo shop with mistakes merchants often make and ran the full check on it.</p>
   <div class="gallery">
     <div><div class="tabs" id="tabs">
       <button class="tab on" data-i="0"><b>Risk status &amp; summary</b><span>Overall rating, what drives it, finding counts</span></button>
-      <button class="tab" data-i="1"><b>Visa &amp; Mastercard rules</b><span>Every rule with result, reference and evidence</span></button>
-      <button class="tab" data-i="2"><b>Checkout &amp; test payments</b><span>Test cards, 3-D Secure and the e-mails customers receive</span></button>
-      <button class="tab" data-i="3"><b>PCI vulnerability pre-scan</b><span>Separate PDF, ASV-style PASS / FAIL per port</span></button>
+      <button class="tab" data-i="1"><b>What to fix</b><span>Each finding with severity, impact and the exact change</span></button>
+      <button class="tab" data-i="2"><b>Visa &amp; Mastercard rules</b><span>Every rule with result, reference and evidence</span></button>
+      <button class="tab" data-i="3"><b>Checkout &amp; test payments</b><span>Test cards, 3-D Secure and the e-mails customers receive</span></button>
+      <button class="tab" data-i="4"><b>PCI vulnerability pre-scan</b><span>Separate PDF, ASV-style PASS / FAIL per port</span></button>
     </div>
       <div class="gal-cta"><a class="btn" href="sample-report.pdf" target="_blank">Sample audit (PDF)</a><a class="btn dark" href="sample-prescan.pdf" target="_blank">Sample pre-scan</a></div></div>
     <div class="viewer" id="viewer">
       <a class="page on" href="sample-report.pdf" target="_blank"><img src="/img/p-cover.jpg" alt="Merchant Compliance Audit — cover page with risk status" width="760" height="1074" loading="lazy" decoding="async"></a>
-      <a class="page next" href="sample-report.pdf#page=2" target="_blank"><img src="/img/p-scheme.jpg" alt="Card scheme compliance table" width="760" height="1074" loading="lazy" decoding="async"></a>
-      <a class="page" href="sample-report.pdf#page=8" target="_blank"><img src="/img/p-payments.jpg" alt="Checkout and test payments results" width="760" height="1074" loading="lazy" decoding="async"></a>
+      <a class="page next" href="sample-report.pdf#page=2" target="_blank"><img src="/img/p-findings.jpg" alt="Audit findings with severity, impact and recommendation" width="760" height="1074" loading="lazy" decoding="async"></a>
+      <a class="page" href="sample-report.pdf#page=4" target="_blank"><img src="/img/p-scheme.jpg" alt="Card scheme compliance table" width="760" height="1074" loading="lazy" decoding="async"></a>
+      <a class="page" href="sample-report.pdf#page=9" target="_blank"><img src="/img/p-payments.jpg" alt="Checkout and test payments results" width="760" height="1074" loading="lazy" decoding="async"></a>
       <a class="page prev" href="sample-prescan.pdf" target="_blank"><img src="/img/p-prescan.jpg" alt="PCI External Vulnerability Pre-Scan summary" width="760" height="1074" loading="lazy" decoding="async"></a>
     </div>
   </div>
@@ -451,7 +466,7 @@ footer a:hover{color:#fff}
 <section class="band" id="pci"><div class="wrap">
   <div>
     <div class="kicker">PCI vulnerability pre-scan</div>
-    <h2 class="rv">Find what the quarterly ASV scan will fail — first</h2>
+    <h2 class="rv">Find what the quarterly ASV scan will fail, first</h2>
     <p class="sub rv" style="margin-bottom:22px">With every audit you also get a second PDF in the format of an ASV scan report.</p>
     <ul>
       <li class="rv"><b>Every web port:</b> 443, 8443, 2053, 2083, 2087, 2096, 80, 8080 and more, including the ones CDNs open by default</li>
@@ -505,7 +520,7 @@ footer a:hover{color:#fff}
 <section class="alt" id="roadmap" style="border-top:1px solid var(--line)"><div class="wrap">
   <div class="kicker">What's next</div>
   <h2 class="rv">From one audit to an AI risk team for PSPs</h2>
-  <p class="sub rv">Website audits are live today. Next we cover the rest of onboarding and keep watching merchants after they go live.</p>
+  <p class="sub rv">Website audits are live today. KYB document checks and merchant monitoring are in beta and open to pilot clients.</p>
   <div class="road">
     <div class="card rv"><span class="stage live">Live now</span><h3>Website audit and PCI pre-scan</h3><p>Visa and Mastercard rules, consumer law, checkout with test payments, and an ASV-style scan of the web ports, delivered as two PDFs.</p></div>
     <div class="card rv"><span class="stage live">Beta</span><h3>KYB document checks</h3><p>Upload the onboarding pack and get it checked against the registry and the website.</p>
@@ -530,7 +545,7 @@ footer a:hover{color:#fff}
     <div class="plan rv"><div class="pn">Enterprise</div><div class="pf">High volume</div><div class="pp">Custom</div><div class="ps">volume pricing</div>
       <ul><li>Everything in Pro</li><li>API and white-label reports</li><li>Dedicated onboarding</li></ul><a class="btn line" href="#pilot">Talk to us</a></div>
   </div>
-  <p class="note">Self-hosted licence available from €15,000. Payment in crypto (USDT / USDC).</p>
+  <p class="note">Self-hosted licence available from €15,000.</p>
 </div></section>
 
 <section class="alt" id="about"><div class="wrap">
@@ -599,9 +614,18 @@ footer a:hover{color:#fff}
   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#try">Get free audit</a><a class="btn glass book-call" href="https://calendly.com/preboardit-info/preboardit-intro-call" target="_blank" rel="noopener">Book a 15-min call</a></div>
 </div></div></section>
 
-<footer><div class="wrap">
-  <div><a class="logo" href="#">preboard<em>it</em><i></i></a><br><span style="display:block;margin-top:10px">Pre-boarding risk checks for PSPs, acquirers and ISOs.<br><a href="mailto:info@preboardit.com">info@preboardit.com</a> · <a href="https://t.me/pboardit" target="_blank" rel="noopener">Telegram @pboardit</a></span></div>
-  <div style="text-align:right">© 2026 Preboardit · <a href="/for-psps/">For PSPs</a> · <a href="/for-merchants/">For merchants</a> · <a href="/pricing/">Pricing</a> · <a href="/how-it-works/">How it works</a> · <a href="/check/">Free check</a> · <a href="/industries/">Industries</a> · <a href="/guides/">Guides</a> · <a href="/security/">Security</a> · <a href="/dpa/">DPA</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="#" onclick="pbCookieSettings();return false">Cookies</a><br>Made by <a href="https://aleksandrssuslovs.life" target="_blank" rel="noopener">AS Life</a></div>
+<footer class="ft"><div class="wrap">
+  <div class="ft-top">
+    <div class="ft-brand"><a class="logo" href="/" aria-label="Preboardit home">preboard<em>it</em><i></i></a>
+      <p>Merchant website audits for PSPs, acquirers and ISOs.</p>
+      <p><a href="mailto:info@preboardit.com">info@preboardit.com</a><br><a href="https://t.me/pboardit" target="_blank" rel="noopener">Telegram @pboardit</a></p>
+      <p class="ft-soc"><a href="https://www.linkedin.com/company/preboardit" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/preboardit" target="_blank" rel="noopener">Instagram</a></p></div>
+    <div class="ft-col"><b>Product</b><ul><li><a href="/#checks">Website audit</a></li><li><a href="/#pci">PCI pre-scan</a></li><li><a href="/kyb-document-checks/">KYB document checks</a></li><li><a href="/merchant-monitoring/">Merchant monitoring</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
+    <div class="ft-col"><b>Who it's for</b><ul><li><a href="/for-psps/">PSPs and acquirers</a></li><li><a href="/for-merchants/">Merchants</a></li><li><a href="/industries/">Industries</a></li></ul></div>
+    <div class="ft-col"><b>Resources</b><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/check/">Free check</a></li><li><a href="/guides/">Guides</a></li><li><a href="/sample-report.pdf" target="_blank" rel="noopener">Sample report</a></li></ul></div>
+    <div class="ft-col"><b>Company</b><ul><li><a href="/#about">About</a></li><li><a href="https://calendly.com/preboardit-info/preboardit-intro-call" target="_blank" rel="noopener">Book a call</a></li><li><a href="/security/">Security</a></li><li><a href="/dpa/">DPA</a></li></ul></div>
+  </div>
+  <div class="ft-bot"><span>© 2026 Preboardit · Riga, Latvia</span><span class="ft-legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="#" onclick="pbCookieSettings();return false">Cookies</a></span><span>Made by <a href="https://aleksandrssuslovs.life" target="_blank" rel="noopener">AS Life</a></span></div>
 </div></footer>
 
 <script>
@@ -614,7 +638,7 @@ document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%4)
 
 /* hero agent console */
 (function(){
-  const sites=["demo-shop.preboardit.com","merchant.example","subscriptions.example","skins-market.example"];
+  const sites=["demo-shop.preboardit.com"];
   const lines=[...document.querySelectorAll(".cl")], rc=$("rc"), sc=$("sc");
   let k=0;
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -630,7 +654,7 @@ document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%4)
         await sleep(reduce?20:180);
       }
       rc.classList.add("on");
-      let v=0; const target=89; while(v<target){v+=3; sc.textContent=Math.min(v,target)+"%"; await sleep(22)}
+      let v=0; const target=75; while(v<target){v+=3; sc.textContent=Math.min(v,target)+"%"; await sleep(22)}
       await sleep(reduce?100000:4200);
     }
   }

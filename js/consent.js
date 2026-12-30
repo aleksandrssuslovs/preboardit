@@ -34,3 +34,6 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", banner); else banner();
   }
 })();
+
+/* mobile menu: close after a tap on a link or outside */
+document.addEventListener("click",function(e){document.querySelectorAll("details.mm[open]").forEach(function(d){if(!d.contains(e.target)||e.target.closest(".mp a"))d.open=false})});
